@@ -64,7 +64,7 @@ function matchesFilter(project, filter) {
     case "mobile":
       return project.type === "mobile";
     case "full-stack":
-      return /node|express|django|laravel/.test(details);
+      return /node|express|django/.test(details);
     case "ecommerce":
       return /e-commerce|ecommerce|shopping|store|grocery|food ordering/.test(details);
     case "admin":
