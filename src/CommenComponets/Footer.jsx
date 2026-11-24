@@ -13,6 +13,7 @@ import {
   Settings,
   Smartphone,
   User,
+  Wrench,
 } from "lucide-react";
 import {
   FaFacebookF,
@@ -40,6 +41,7 @@ const services = [
   { label: "Backend Development", icon: Settings },
   { label: "UI/UX Design", icon: Palette },
   { label: "Digital Marketing", icon: Megaphone },
+  { label: "Website Maintenance", icon: Wrench },
 ];
 
 const contactAddress = "122 Sollaikkolaimedu, Nayakkaneri Post, Ambur Tk, Tirupathur Dist 635802";

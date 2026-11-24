@@ -246,6 +246,7 @@ function ContactSection() {
                   <option value="Mobile app">Mobile App</option>
                   <option value="Ecommerce">Ecommerce</option>
                   <option value="Admin dashboard">Admin Dashboard</option>
+                  <option value="Website maintenance">Website Maintenance</option>
                   <option value="Other">Other</option>
                 </select>
               </label>
