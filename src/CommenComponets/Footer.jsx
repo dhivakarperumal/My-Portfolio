@@ -75,7 +75,10 @@ function Footer() {
                 <small>FULL STACK DEVELOPER</small>
               </span>
             </a>
-            <p>Building modern web and mobile applications with passion and technology.</p>
+            <p>
+              Crafting thoughtful digital experiences through modern web and mobile
+              applications, blending clean design with reliable technology.
+            </p>
             <div className="portfolio-footer-socials" aria-label="Social profiles">
               {socialLinks.map(({ label, href, icon: Icon }) => (
                 <a
