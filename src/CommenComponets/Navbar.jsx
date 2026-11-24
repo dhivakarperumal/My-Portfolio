@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "../../public/Images/tab.png";
+import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
 
 const navLinks = [

@@ -1,4 +1,4 @@
-import logo from "../../public/Images/tab.png";
+import logo from "../../public/Images/logo.png";
 
 function Loader() {
   return (

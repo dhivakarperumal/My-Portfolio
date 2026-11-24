@@ -21,7 +21,7 @@ import {
   FaLinkedinIn,
   FaWhatsapp,
 } from "react-icons/fa";
-import logo from "../../public/Images/tab.png";
+import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
 
 const quickLinks = [

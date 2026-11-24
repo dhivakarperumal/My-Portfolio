@@ -94,7 +94,7 @@ const CatalogueDownload = ({ isOpen, onClose }) => {
             <div className="catalogue-preview">
               <div className="catalogue-preview-card">
                 <div className="catalogue-preview-inner">
-                  <img src="/logo.png" alt="Ozone Catalogue" />
+                  <img src="/Images/logo.png" alt="Dhivakar P Catalogue" />
                 </div>
                 <span>Product Catalogue 2025</span>
               </div>
