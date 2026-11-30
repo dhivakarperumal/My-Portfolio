@@ -397,15 +397,15 @@ img {
 }
 
 .portfolio-loader-ring-one {
-  border-top-color: #d946ef;
-  border-right-color: #06b6d4;
+  border-top-color: #ffae00;
+  border-right-color: #f97316;
   animation: portfolio-loader-spin 1.4s linear infinite;
 }
 
 .portfolio-loader-ring-two {
   inset: 10px;
-  border-bottom-color: #7c3aed;
-  border-left-color: #06b6d4;
+  border-bottom-color: #ea580c;
+  border-left-color: #ffae00;
   animation: portfolio-loader-spin 1.9s linear infinite reverse;
 }
 
