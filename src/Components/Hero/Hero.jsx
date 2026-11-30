@@ -9,25 +9,8 @@ import {
 import { SiGmail } from "react-icons/si";
 import { mobileAppCount, webAppCount } from "../../Datas/projectStats.js";
 import { emailComposeUrl, socialUrls } from "../../Datas/contactLinks.js";
-import {
-  SiExpress,
-  SiJavascript,
-  SiMongodb,
-  SiMysql,
-  SiNodedotjs,
-  SiReact,
-} from "react-icons/si";
 import heroImage from "../../../public/Images/Modern Portrait with Orange Desk Glow.png";
-
-const technologies = [
-  { label: "React", icon: SiReact, color: "#61dafb", className: "hero-tech-react" },
-  { label: "JavaScript", icon: SiJavascript, color: "#f7df1e", className: "hero-tech-javascript" },
-  { label: "Express.js", icon: SiExpress, color: "#f8fafc", className: "hero-tech-express" },
-  { label: "Node.js", icon: SiNodedotjs, color: "#83cd29", className: "hero-tech-node" },
-  { label: "React Native", icon: SiReact, color: "#61dafb", className: "hero-tech-native" },
-  { label: "MongoDB", icon: SiMongodb, color: "#20c968", className: "hero-tech-mongodb" },
-  { label: "MySQL", icon: SiMysql, color: "#00a4e4", className: "hero-tech-mysql" },
-];
+import { heroTechnologies } from "../../Datas/skills.js";
 
 const stats = [
   { value: "2.10", label: "Years Experience", icon: BriefcaseBusiness },
@@ -110,7 +93,7 @@ function Hero() {
             <span><strong>Clean Code</strong><small>Modern Solutions</small></span>
           </div>
           <p className="hero-profile-note">Turning Ideas into<br />Real Products</p>
-          {technologies.map(({ label, icon: Icon, color, className }) => (
+          {heroTechnologies.map(({ label, icon: Icon, color, className }) => (
             <div className={`hero-tech-card ${className}`} key={label}>
               <strong><Icon size={20} style={{ color }} aria-hidden="true" /></strong>
               <span>{label}</span>

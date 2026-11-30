@@ -1,24 +1,6 @@
-import { Code2, Database, GitBranch, Layers3, Server } from "lucide-react";
+import { Database, GitBranch, Layers3 } from "lucide-react";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
-
-const skillGroups = [
-  {
-    id: "frontend",
-    title: "Frontend Development",
-    kicker: "01 / BUILDING THE INTERFACE",
-    icon: Code2,
-    accent: "#a78bfa",
-    skills: [["HTML5", 95], ["CSS3 / SCSS", 85], ["JavaScript", 80], ["React JS / React Native", 90], ["Bootstrap / Tailwind", 85]],
-  },
-  {
-    id: "backend",
-    title: "Backend Development",
-    kicker: "02 / POWERING THE PRODUCT",
-    icon: Server,
-    accent: "#22d3ee",
-    skills: [["Node.js / Python", 80], ["Express.js / Django", 75], ["MySQL / PostgreSQL / MongoDB", 70], ["REST APIs", 85], ["Git / GitHub", 80]],
-  },
-];
+import { skillGroups } from "../../Datas/skills.js";
 
 function Skills() {
   return (
