@@ -11,6 +11,7 @@ export const myProjects = [
         badgeIcon: "fas fa-globe",
         description: "A modern web application built with robust performance and responsive design.",
         images: ["assets/images/gallery/gymw1.png", "assets/images/gallery/gyma1.png"],
+        demoVideoUrl: "https://youtube.com/shorts/aiJb6sJElRw?si=XEQbm6KIWKNr0VTJ",
         liveUrl: "https://dapfitt.com/",
         delay: 100
     },

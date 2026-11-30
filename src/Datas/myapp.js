@@ -47,6 +47,7 @@ export const myApps = [
             "assets/MobileApp/d4.webp",
             "assets/MobileApp/d5.webp",
         ],
+        demoVideoUrl: "https://youtube.com/shorts/QRgveBvPdDA?si=9EmHBcwoAgixTxfq",
         delay: 300
     },
     {

@@ -50,26 +50,35 @@ function makeProjectCard(project, type, index) {
   };
 }
 
+function getYoutubeVideoId(url) {
+  return url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i)?.[1];
+}
+
 function getVideoSource(url) {
-  const youtubeId = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i)?.[1];
+  const youtubeId = getYoutubeVideoId(url);
   if (youtubeId) {
-    return { type: "embed", src: `https://www.youtube-nocookie.com/embed/${youtubeId}` };
+    return { type: "embed", src: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1` };
   }
 
   const vimeoId = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i)?.[1];
   if (vimeoId) {
-    return { type: "embed", src: `https://player.vimeo.com/video/${vimeoId}` };
+    return { type: "embed", src: `https://player.vimeo.com/video/${vimeoId}?autoplay=1` };
   }
 
   return {
     type: /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url) ? "file" : "embed",
-    src: url,
+    src: `${url}${url.includes("?") ? "&" : "?"}autoplay=1`,
   };
+}
+
+function getVideoThumbnail(url) {
+  const youtubeId = getYoutubeVideoId(url);
+  return youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : null;
 }
 
 function ProjectMediaModal({ project, onClose }) {
   const dialogRef = useRef(null);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -84,7 +93,21 @@ function ProjectMediaModal({ project, onClose }) {
     };
   }, []);
 
-  const activeImage = project.images[activeImageIndex];
+  const galleryItems = [
+    ...project.images.map((src, index) => ({
+      type: "image",
+      src,
+      label: `Show screenshot ${index + 1}`,
+    })),
+    ...project.demoVideos.map((src, index) => ({
+      type: "video",
+      src,
+      thumbnail: getVideoThumbnail(src),
+      label: `Play demo video ${index + 1}`,
+    })),
+  ];
+  const activeMedia = galleryItems[activeMediaIndex];
+  const activeVideo = activeMedia?.type === "video" ? getVideoSource(activeMedia.src) : null;
 
   return (
     <dialog
@@ -118,56 +141,55 @@ function ProjectMediaModal({ project, onClose }) {
       </header>
 
       <div className="project-media-dialog-content">
-        <section className="project-media-gallery" aria-label={`${project.title} screenshots`}>
-          {activeImage ? (
+        <section className="project-media-gallery" aria-label={`${project.title} media gallery`}>
+          {activeMedia?.type === "image" ? (
             <div className="project-media-image-stage">
-              <img src={activeImage} alt={`${project.title} screenshot ${activeImageIndex + 1}`} />
+              <img src={activeMedia.src} alt={`${project.title} screenshot ${activeMediaIndex + 1}`} />
+            </div>
+          ) : activeMedia?.type === "video" ? (
+            <div className="project-media-image-stage is-video">
+              <div className="project-media-video">
+                {activeVideo.type === "file" ? (
+                  <video src={activeVideo.src} autoPlay controls playsInline preload="metadata" />
+                ) : (
+                  <iframe
+                    src={activeVideo.src}
+                    title={`${project.title} demo video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                )}
+              </div>
             </div>
           ) : (
-            <p className="project-media-empty">No screenshots are available for this project.</p>
+            <p className="project-media-empty">No screenshots or videos are available for this project.</p>
           )}
 
-          {project.images.length > 1 && (
+          {galleryItems.length > 1 && (
             <div className="project-media-thumbnails">
-              {project.images.map((image, index) => (
+              {galleryItems.map((item, index) => (
                 <button
-                  className={`project-media-thumbnail${activeImageIndex === index ? " is-active" : ""}`}
+                  className={`project-media-thumbnail${activeMediaIndex === index ? " is-active" : ""}`}
                   type="button"
-                  key={image}
-                  aria-label={`Show screenshot ${index + 1}`}
-                  aria-pressed={activeImageIndex === index}
-                  onClick={() => setActiveImageIndex(index)}
+                  key={`${item.type}-${item.src}`}
+                  aria-label={item.label}
+                  aria-pressed={activeMediaIndex === index}
+                  onClick={() => setActiveMediaIndex(index)}
                 >
-                  <img src={image} alt="" loading="lazy" />
+                  {item.type === "image" ? (
+                    <img src={item.src} alt="" loading="lazy" />
+                  ) : (
+                    <>
+                      {item.thumbnail && <img src={item.thumbnail} alt="" loading="lazy" />}
+                      <span className="project-media-thumbnail-play" aria-hidden="true">
+                        <Play size={14} fill="currentColor" />
+                      </span>
+                    </>
+                  )}
                 </button>
               ))}
             </div>
-          )}
-        </section>
-
-        <section className="project-media-demo" aria-labelledby="project-media-demo-title">
-          <h3 id="project-media-demo-title"><Play size={16} /> Demo video</h3>
-          {project.demoVideos.length > 0 ? (
-            project.demoVideos.map((url) => {
-              const video = getVideoSource(url);
-              return (
-                <div className="project-media-video" key={url}>
-                  {video.type === "file" ? (
-                    <video src={video.src} controls playsInline preload="metadata" />
-                  ) : (
-                    <iframe
-                      src={video.src}
-                      title={`${project.title} demo video`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      referrerPolicy="strict-origin-when-cross-origin"
-                    />
-                  )}
-                </div>
-              );
-            })
-          ) : (
-            <p className="project-media-empty">No demo video has been added for this project yet.</p>
           )}
         </section>
       </div>
