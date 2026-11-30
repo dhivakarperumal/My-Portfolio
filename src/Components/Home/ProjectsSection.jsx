@@ -1,12 +1,15 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Images,
   Grid2X2,
   Layers3,
   Monitor,
+  Play,
   Settings,
   ShoppingCart,
   Smartphone,
+  X,
 } from "lucide-react";
 import { myApps } from "../../Datas/myapp.js";
 import myProjects from "../../Datas/myproject.js";
@@ -23,18 +26,153 @@ function makeProjectCard(project, type, index) {
   const technologies = project.cardTechnologies
     ?? project.technology?.split("·").map((technology) => technology.trim()).filter(Boolean)
     ?? [];
+  const images = (project.images ?? [])
+    .filter((image) => typeof image === "string" && image.trim())
+    .map(getImagePath);
+  const demoVideos = (
+    Array.isArray(project.demoVideos)
+      ? project.demoVideos
+      : [project.demoVideoUrl || project.videoUrl || project.demoVideos]
+  ).filter((video) => typeof video === "string" && video.trim());
 
   return {
     id: `${type}-${project.id ?? project.title ?? index}`,
     type,
     title: project.cardTitle || project.title,
     subtitle: project.subtitle || project.projectSub,
-    image: getImagePath(project.images?.[0]),
+    image: images[0] || getImagePath(project.images?.[0]),
+    images,
+    demoVideos,
     imageAlt: project.imageAlt || project.cardTitle || project.title,
     technologies,
     url: project.playStoreUrl || project.liveUrl,
     description: project.description || "A modern web and mobile application built with high performance and responsive design.",
   };
+}
+
+function getVideoSource(url) {
+  const youtubeId = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i)?.[1];
+  if (youtubeId) {
+    return { type: "embed", src: `https://www.youtube-nocookie.com/embed/${youtubeId}` };
+  }
+
+  const vimeoId = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i)?.[1];
+  if (vimeoId) {
+    return { type: "embed", src: `https://player.vimeo.com/video/${vimeoId}` };
+  }
+
+  return {
+    type: /\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url) ? "file" : "embed",
+    src: url,
+  };
+}
+
+function ProjectMediaModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (!dialog.open) dialog.showModal();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  const activeImage = project.images[activeImageIndex];
+
+  return (
+    <dialog
+      className="project-media-dialog"
+      ref={dialogRef}
+      aria-labelledby="project-media-dialog-title"
+      onClose={onClose}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          dialogRef.current?.close();
+        }
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <header className="project-media-dialog-header">
+        <div>
+          <p>{project.subtitle || "Project gallery"}</p>
+          <h2 id="project-media-dialog-title">{project.title}</h2>
+        </div>
+        <button
+          className="project-media-dialog-close"
+          type="button"
+          aria-label="Close project media"
+          onClick={() => dialogRef.current?.close()}
+        >
+          <X size={20} />
+        </button>
+      </header>
+
+      <div className="project-media-dialog-content">
+        <section className="project-media-gallery" aria-label={`${project.title} screenshots`}>
+          {activeImage ? (
+            <div className="project-media-image-stage">
+              <img src={activeImage} alt={`${project.title} screenshot ${activeImageIndex + 1}`} />
+            </div>
+          ) : (
+            <p className="project-media-empty">No screenshots are available for this project.</p>
+          )}
+
+          {project.images.length > 1 && (
+            <div className="project-media-thumbnails">
+              {project.images.map((image, index) => (
+                <button
+                  className={`project-media-thumbnail${activeImageIndex === index ? " is-active" : ""}`}
+                  type="button"
+                  key={image}
+                  aria-label={`Show screenshot ${index + 1}`}
+                  aria-pressed={activeImageIndex === index}
+                  onClick={() => setActiveImageIndex(index)}
+                >
+                  <img src={image} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="project-media-demo" aria-labelledby="project-media-demo-title">
+          <h3 id="project-media-demo-title"><Play size={16} /> Demo video</h3>
+          {project.demoVideos.length > 0 ? (
+            project.demoVideos.map((url) => {
+              const video = getVideoSource(url);
+              return (
+                <div className="project-media-video" key={url}>
+                  {video.type === "file" ? (
+                    <video src={video.src} controls playsInline preload="metadata" />
+                  ) : (
+                    <iframe
+                      src={video.src}
+                      title={`${project.title} demo video`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  )}
+                </div>
+              );
+            })
+          ) : (
+            <p className="project-media-empty">No demo video has been added for this project yet.</p>
+          )}
+        </section>
+      </div>
+    </dialog>
+  );
 }
 
 const allProjects = [
@@ -76,6 +214,7 @@ function matchesFilter(project, filter) {
 
 function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const visibleProjects = useMemo(() => {
     return allProjects.filter((project) => matchesFilter(project, activeFilter));
@@ -208,16 +347,27 @@ function ProjectsSection() {
 
                 {/* Card Action Footer */}
                 <div className="project-card-footer">
-                  <a
-                    className="project-footer-link"
-                    href={project.url || "/contact"}
-                    target={project.url ? "_blank" : undefined}
-                    rel={project.url ? "noreferrer" : undefined}
-                    aria-label={`${project.url ? "Open" : "Contact about"} ${project.title}`}
-                  >
-                    <span>{project.url ? (project.type === "mobile" ? "Get App" : "Live Demo") : "Details"}</span>
-                    <ArrowUpRight size={16} className="project-link-arrow" />
-                  </a>
+                  <div className="project-card-actions">
+                    <a
+                      className="project-footer-link"
+                      href={project.url || "/contact"}
+                      target={project.url ? "_blank" : undefined}
+                      rel={project.url ? "noreferrer" : undefined}
+                      aria-label={`${project.url ? "Open" : "Contact about"} ${project.title}`}
+                    >
+                      <span>{project.url ? (project.type === "mobile" ? "Get App" : "Live Demo") : "Details"}</span>
+                      <ArrowUpRight size={16} className="project-link-arrow" />
+                    </a>
+                    <button
+                      className="project-media-button"
+                      type="button"
+                      aria-label={`View screenshots and demo for ${project.title}`}
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      <Images size={15} />
+                      <span>Media</span>
+                    </button>
+                  </div>
 
                   <span className="project-footer-type">
                     {project.type === "mobile" ? <Smartphone size={14} /> : <Monitor size={14} />}
@@ -230,6 +380,12 @@ function ProjectsSection() {
         </div>
 
       </PageContainer>
+      {selectedProject && (
+        <ProjectMediaModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }
