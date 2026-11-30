@@ -10,7 +10,7 @@ import { SiGmail } from "react-icons/si";
 import { mobileAppCount, webAppCount } from "../../Datas/projectStats.js";
 import { emailComposeUrl, socialUrls } from "../../Datas/contactLinks.js";
 import heroImage from "../../../public/Images/Modern Portrait with Orange Desk Glow.png";
-import { heroTechnologies } from "../../Datas/skills.js";
+import { heroTechnologies } from "../../Datas/HeroSkill.js";
 
 const stats = [
   { value: "2.10", label: "Years Experience", icon: BriefcaseBusiness },
@@ -105,6 +105,7 @@ function Hero() {
           </div>
         </div>
       </div>
+
     </section>
   );
 }
