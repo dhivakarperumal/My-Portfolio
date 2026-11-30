@@ -22,6 +22,7 @@ import {
   Webhook,
 } from "lucide-react";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
+import { Link } from "react-router-dom";
 import "./ServicesSection.css";
 
 const services = [
@@ -182,13 +183,13 @@ function ServicesSection() {
                 </div>
                 <div className="service-top-meta">
                   <span className="service-step-number">{number}</span>
-                  <a
-                    href="/contact"
+                  <Link
+                    to="/#contact"
                     className="service-corner-btn"
                     aria-label={`Discuss ${title}`}
                   >
                     <ArrowUpRight size={16} />
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -220,10 +221,10 @@ function ServicesSection() {
 
               {/* Card Footer */}
               <div className="service-card-footer">
-                <a href="/contact" className="service-cta-btn">
+                <Link to="/#contact" className="service-cta-btn">
                   <span>Discuss Project</span>
                   <ArrowRight size={14} className="service-cta-arrow" />
-                </a>
+                </Link>
               </div>
             </article>
           ))}

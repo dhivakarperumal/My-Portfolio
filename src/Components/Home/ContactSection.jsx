@@ -12,7 +12,13 @@ import {
   UserRound,
   Zap,
 } from "lucide-react";
-import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
 import "./ContactSection.css";
@@ -59,10 +65,12 @@ const contactDetails = [
 ];
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com", icon: FaGithub, accent: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com", icon: FaLinkedinIn, accent: "linkedin" },
+  { label: "GitHub", href: "https://github.com", icon: FaGithub, accent: "github" },
   { label: "WhatsApp", href: "https://wa.me/918940450960", icon: FaWhatsapp, accent: "whatsapp" },
   { label: "Email", href: "mailto:dhivakarp305@gmail.com", icon: SiGmail, accent: "email" },
+  { label: "Instagram", href: "https://www.instagram.com/dhivakar/", icon: FaInstagram, accent: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/fkdidf", icon: FaFacebookF, accent: "facebook" },
 ];
 
 const trustItems = [

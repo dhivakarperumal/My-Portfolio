@@ -19,6 +19,7 @@ import { FaGithub, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const navLinks = [
   { href: "#home", label: "Home", icon: Home },
@@ -43,6 +44,8 @@ const socialLinks = [
 ];
 
 function Navbar() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLight, setIsLight] = useState(() => {
     if (typeof window !== "undefined") {
@@ -120,21 +123,11 @@ function Navbar() {
     closeMobileMenu();
     setActiveLink(href);
 
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
-
     event.preventDefault();
     document.body.classList.remove("mobile-menu-open");
     document.body.style.overflow = "";
-    if (window.location.hash !== href) {
-      window.history.pushState(null, "", href);
-    }
-
-    const navbarHeight =
-      document.querySelector(".portfolio-navbar")?.getBoundingClientRect().height ?? 0;
-    const targetTop =
-      target.getBoundingClientRect().top + window.scrollY - navbarHeight;
-    window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    const pathname = location.pathname === "/contact" ? "/contact" : "/";
+    navigate({ pathname, hash: href });
   };
 
   return (

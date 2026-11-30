@@ -347,6 +347,16 @@ img {
   }
 }
 
+#home,
+#about,
+#skills,
+#experience,
+#projects,
+#services,
+#contact {
+  scroll-margin-top: 68px;
+}
+
 .portfolio-loader {
   position: fixed;
   inset: 0;

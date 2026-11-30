@@ -209,13 +209,23 @@ a.contact-detail-card:hover {
 
 .contact-social-row {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 74px;
-  margin-top: 7px;
+  min-width: 0;
 }
 
-.contact-social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-social-links {
+  display: flex;
+  width: 100%;
+  min-height: 92px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, #0ea5e9 46%, #202941);
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, #0ea5e9 9%, #0c1226), rgba(7, 12, 27, .96));
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
 .contact-social-links a {
   display: grid;
   width: 43px;
@@ -225,28 +235,57 @@ a.contact-detail-card:hover {
   border-radius: 50%;
   background: linear-gradient(145deg, #111827, #070b17);
   color: #f8fafc;
-  box-shadow: 0 5px 15px rgba(0,0,0,.2);
+  box-shadow:
+    0 0 0 2px rgba(148, 163, 184, .12),
+    0 5px 15px rgba(0,0,0,.28);
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
-.contact-social-links a:hover { transform: translateY(-3px); }
+.contact-social-links a:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 3px currentColor,
+    0 8px 18px rgba(0,0,0,.32);
+}
 .contact-social-links a.is-github {
   border-color: #94a3b8;
-  box-shadow: 0 0 0 3px rgba(148, 163, 184, .12), 0 5px 15px rgba(0,0,0,.2);
+  box-shadow:
+    0 0 0 3px rgba(148, 163, 184, .16),
+    0 5px 15px rgba(0,0,0,.28);
 }
 .contact-social-links a.is-linkedin {
   border-color: #38bdf8;
   background: #0369a1;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, .16), 0 5px 15px rgba(0,0,0,.2);
+  box-shadow:
+    0 0 0 3px rgba(56, 189, 248, .18),
+    0 5px 15px rgba(0,0,0,.28);
 }
 .contact-social-links a.is-whatsapp {
   border-color: #4ade80;
   background: #15803d;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, .15), 0 5px 15px rgba(0,0,0,.2);
+  box-shadow:
+    0 0 0 3px rgba(74, 222, 128, .18),
+    0 5px 15px rgba(0,0,0,.28);
+}
+.contact-social-links a.is-instagram {
+  border-color: #f472b6;
+  background: linear-gradient(135deg, #7c3aed, #e1306c 58%, #f77737);
+  box-shadow:
+    0 0 0 3px rgba(225, 48, 108, .18),
+    0 5px 15px rgba(0,0,0,.28);
 }
 .contact-social-links a.is-email {
   border-color: #fb923c;
-  box-shadow: 0 0 0 3px rgba(251, 146, 60, .14), 0 5px 15px rgba(0,0,0,.2);
+  box-shadow:
+    0 0 0 3px rgba(251, 146, 60, .16),
+    0 5px 15px rgba(0,0,0,.28);
+}
+.contact-social-links a.is-facebook {
+  border-color: #60a5fa;
+  background: #1877f2;
+  box-shadow:
+    0 0 0 3px rgba(24, 119, 242, .18),
+    0 5px 15px rgba(0,0,0,.28);
 }
 
 .contact-social-links a:focus-visible {
@@ -549,6 +588,12 @@ a.contact-detail-card:hover {
   background: linear-gradient(135deg, color-mix(in srgb, var(--contact-accent) 8%, #fff), #fff);
 }
 
+[data-theme="light"] .contact-social-links {
+  min-height: 92px;
+  border-color: color-mix(in srgb, #0ea5e9 46%, #cbd5e1);
+  background: linear-gradient(135deg, color-mix(in srgb, #0ea5e9 8%, #fff), #fff);
+}
+
 [data-theme="light"] .contact-detail-copy strong,
 [data-theme="light"] .contact-detail-copy > span { color: #1e293b; }
 [data-theme="light"] .contact-detail-copy small,
@@ -583,11 +628,8 @@ a.contact-detail-card:hover {
   .contact-social-row {
     grid-column: auto;
     min-width: 0;
-    gap: 8px;
-    min-height: 60px;
-    margin: 0;
   }
-  .contact-social-links { flex-wrap: nowrap; gap: 6px; }
+  .contact-social-links { min-height: 82px; flex-wrap: nowrap; gap: 6px; padding: 10px; }
   .contact-social-links a { width: 36px; height: 36px; }
   .contact-idea-card { min-height: 165px; }
   .contact-form-panel { padding: 20px; }
@@ -609,10 +651,8 @@ a.contact-detail-card:hover {
   .contact-detail-copy small { font-size: .54rem; }
   .contact-social-row {
     grid-column: auto;
-    justify-content: space-between;
-    gap: 4px;
   }
-  .contact-social-links { flex-wrap: nowrap; gap: 3px; }
+  .contact-social-links { min-height: 82px; flex-wrap: nowrap; gap: 3px; padding: 10px 8px; }
   .contact-social-links a { width: 27px; height: 27px; }
   .contact-social-links a svg { width: 14px; height: 14px; }
   .contact-idea-card { min-height: 143px; grid-template-columns: .9fr 1.1fr; gap: 4px; padding: 11px; }
