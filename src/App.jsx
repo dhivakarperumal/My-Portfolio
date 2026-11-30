@@ -5,7 +5,7 @@ import "./index.css";
 import ScrollNavigator from "./CommenComponets/ScrollNavigator";
 import Loader from "./CommenComponets/Loader";
 import FloatingActions from "./CommenComponets/FloatingActions";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Home from "./Components/Home/Home";
 import { Route, Routes, useLocation } from "react-router-dom";
@@ -52,6 +52,90 @@ function HashSectionScroller() {
   return null;
 }
 
+function ScrollAnimations() {
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof window.IntersectionObserver !== "function"
+    ) {
+      return;
+    }
+
+    const selector = [
+      "main h1",
+      "main h2",
+      "main h3",
+      "main h4",
+      "main p",
+      "main blockquote",
+      "main li",
+      "main article",
+      "main a",
+      "main button",
+      "main .hero-stat",
+      "main .hero-tech-card",
+      "main .about-portrait",
+      "main .about-portrait-experience",
+      "main .technology-orbit",
+      "main .skills-panel",
+      "main .skill-row",
+      "main .contact-detail-card",
+      "main .contact-form-panel",
+      "main .contact-idea-card",
+      "footer h1",
+      "footer h2",
+      "footer h3",
+      "footer h4",
+      "footer h5",
+      "footer p",
+      "footer li",
+      "footer a",
+      "footer button",
+    ].join(", ");
+    const targets = Array.from(document.querySelectorAll(selector));
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("portfolio-aos-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((target) => {
+      target.classList.add("portfolio-aos-target");
+    });
+
+    targets.forEach((target) => {
+      const siblings = Array.from(target.parentElement.children).filter((sibling) =>
+        sibling.classList.contains("portfolio-aos-target")
+      );
+      const siblingIndex = siblings.indexOf(target);
+      const delay = Math.min(Math.max(siblingIndex, 0), 4) * 55;
+      target.style.setProperty("--portfolio-aos-delay", `${delay}ms`);
+      observer.observe(target);
+    });
+
+    document.documentElement.classList.add("portfolio-aos-enabled");
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("portfolio-aos-enabled");
+      targets.forEach((target) => {
+        target.classList.remove("portfolio-aos-target", "portfolio-aos-visible");
+        target.style.removeProperty("--portfolio-aos-delay");
+      });
+    };
+  }, [location.pathname]);
+
+  return null;
+}
+
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -68,6 +152,7 @@ function App() {
   return (
     <>
       <HashSectionScroller />
+      <ScrollAnimations />
       <AnimatePresence>
         <motion.div
           initial={{ opacity: 0, y: 12 }}

@@ -184,8 +184,6 @@
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(16, 24, 46, 0.88) 0%, rgba(7, 11, 24, 0.98) 100%);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  animation: project-card-enter .35s ease both;
-  animation-delay: calc(var(--project-index) * 35ms);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s ease,
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -503,11 +501,6 @@
   color: #64748b;
 }
 
-@keyframes project-card-enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (max-width: 1240px) {
   .projects-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -564,8 +557,5 @@
   .projects-filter,
   .project-footer-link {
     transition: none;
-  }
-  .project-card {
-    animation: none;
   }
 }
