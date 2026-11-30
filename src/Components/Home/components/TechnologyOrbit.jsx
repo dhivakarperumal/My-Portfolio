@@ -16,6 +16,12 @@ function TechnologyOrbit() {
       <span className="technology-orbit-bubble technology-orbit-bubble-settings"><Settings size={27} /></span>
 
       <div className="technology-orbit-core">
+        <img
+          className="technology-orbit-portrait"
+          src="/Images/Modern Portrait with Orange Desk Glow.png"
+          alt=""
+          aria-hidden="true"
+        />
         <strong>Full Stack<br />Developer</strong>
         <Code2 size={29} />
       </div>
