@@ -1,5 +1,12 @@
 import { ArrowRight, BriefcaseBusiness, Code2, Heart, Mail, Users } from "lucide-react";
-import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 import { mobileAppCount, webAppCount } from "../../Datas/projectStats.js";
 import {
   SiExpress,
@@ -26,6 +33,15 @@ const stats = [
   { value: `${webAppCount} / ${mobileAppCount}`, label: "Web / Mobile Apps", icon: Code2 },
   { value: "10+", label: "Happy Clients", icon: Users },
   { value: "100%", label: "Commitment", icon: Heart },
+];
+
+const socialLinks = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/dhivakar-perumal/", icon: FaLinkedinIn, accent: "linkedin", external: true },
+  { label: "GitHub", href: "https://github.com/dhivakarperumal", icon: FaGithub, accent: "github", external: true },
+  { label: "WhatsApp", href: "https://wa.me/918940450960", icon: FaWhatsapp, accent: "whatsapp", external: true },
+  { label: "Email", href: "mailto:dhivakarp305@gmail.com", icon: SiGmail, accent: "email" },
+  { label: "Instagram", href: "https://www.instagram.com/dhivakar/", icon: FaInstagram, accent: "instagram", external: true },
+  { label: "Facebook", href: "https://www.facebook.com/fkdidf", icon: FaFacebookF, accent: "facebook", external: true },
 ];
 
 function Hero() {
@@ -69,10 +85,18 @@ function Hero() {
           </div>
 
           <div className="hero-socials">
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
-            <a href="https://wa.me/918940450960" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
-            <a href="mailto:dhivakarp305@gmail.com" aria-label="Email"><Mail size={18} /></a>
+            {socialLinks.map(({ label, href, icon: Icon, accent, external }) => (
+              <a
+                key={label}
+                className={`is-${accent}`}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                aria-label={label}
+              >
+                <Icon size={20} aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
 

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Home from "./Components/Home/Home";
 import { Route, Routes, useLocation } from "react-router-dom";
+import ScrollReveal from "./CommenComponets/ScrollReveal";
 
 function HashSectionScroller() {
   const location = useLocation();
@@ -84,13 +85,9 @@ function App() {
             </Routes>
           </main>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
-          >
+          <ScrollReveal>
             <Footer />
-          </motion.div>
+          </ScrollReveal>
 
           <FloatingActions />
         </motion.div>
