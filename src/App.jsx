@@ -14,9 +14,6 @@ function HashSectionScroller() {
   const location = useLocation();
 
   useEffect(() => {
-    const navbarOffset = () =>
-      document.querySelector(".portfolio-navbar")?.getBoundingClientRect().height ?? 0;
-
     const scrollToHash = () => {
       if (!location.hash) {
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -27,12 +24,7 @@ function HashSectionScroller() {
       const target = document.getElementById(id);
       if (!target) return false;
 
-      const targetTop =
-        target.getBoundingClientRect().top + window.scrollY - navbarOffset();
-      window.scrollTo({
-        top: Math.max(0, targetTop),
-        behavior: "smooth",
-      });
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
       return true;
     };
 
@@ -41,10 +33,7 @@ function HashSectionScroller() {
     let timeoutId;
 
     const tryScroll = () => {
-      if (scrollToHash()) {
-        timeoutId = window.setTimeout(scrollToHash, 150);
-        return;
-      }
+      if (scrollToHash()) return;
       if (attempts < 40) {
         attempts += 1;
         timeoutId = window.setTimeout(tryScroll, 50);
