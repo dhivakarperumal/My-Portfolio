@@ -21,9 +21,16 @@ import {
 } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
+import {
+  contactAddress,
+  emailComposeUrl,
+  mapsUrl,
+  phoneCallUrl,
+  phoneDisplayNumber,
+  socialUrls,
+} from "../../Datas/contactLinks.js";
 import "./ContactSection.css";
 
-const contactAddress = "122 Sollaikkolaimedu, Asanambattu Road, Nayakkaneri Post, Ambur Tk, Tirupathur Dist 635802";
 const emailJsConfig = {
   serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
   templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -33,9 +40,9 @@ const emailJsConfig = {
 const contactDetails = [
   {
     title: "Phone",
-    value: "+91 8940450960",
+    value: phoneDisplayNumber,
     note: "Mon – Sat, 9 AM – 9 PM",
-    href: "tel:+918940450960",
+    href: phoneCallUrl,
     icon: Phone,
     accent: "orange",
   },
@@ -43,7 +50,7 @@ const contactDetails = [
     title: "Email",
     value: "dhivakarp305@gmail.com",
     note: "I’ll respond as soon as I can",
-    href: "mailto:dhivakarp305@gmail.com",
+    href: emailComposeUrl,
     icon: Mail,
     accent: "violet",
   },
@@ -58,19 +65,19 @@ const contactDetails = [
     title: "Google Maps",
     value: "View address on map",
     note: "Open directions in Google Maps",
-    href: `https://maps.google.com/?q=${encodeURIComponent(contactAddress)}`,
+    href: mapsUrl(),
     icon: MapPin,
     accent: "blue",
   },
 ];
 
 const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: FaLinkedinIn, accent: "linkedin" },
-  { label: "GitHub", href: "https://github.com", icon: FaGithub, accent: "github" },
-  { label: "WhatsApp", href: "https://wa.me/918940450960", icon: FaWhatsapp, accent: "whatsapp" },
-  { label: "Email", href: "mailto:dhivakarp305@gmail.com", icon: SiGmail, accent: "email" },
-  { label: "Instagram", href: "https://www.instagram.com/dhivakar/", icon: FaInstagram, accent: "instagram" },
-  { label: "Facebook", href: "https://www.facebook.com/fkdidf", icon: FaFacebookF, accent: "facebook" },
+  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn, accent: "linkedin" },
+  { label: "GitHub", href: socialUrls.github, icon: FaGithub, accent: "github" },
+  { label: "WhatsApp", href: socialUrls.whatsapp, icon: FaWhatsapp, accent: "whatsapp" },
+  { label: "Email", href: emailComposeUrl, icon: SiGmail, accent: "email" },
+  { label: "Instagram", href: socialUrls.instagram, icon: FaInstagram, accent: "instagram" },
+  { label: "Facebook", href: socialUrls.facebook, icon: FaFacebookF, accent: "facebook" },
 ];
 
 const trustItems = [
@@ -192,8 +199,8 @@ function ContactSection() {
                       className={`is-${accent}`}
                       href={href}
                       key={label}
-                      target={href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+                      target="_blank"
+                      rel="noreferrer"
                       aria-label={label}
                     >
                       <Icon size={21} />

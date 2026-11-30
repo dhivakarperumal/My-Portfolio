@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import { mobileAppCount, webAppCount } from "../../Datas/projectStats.js";
+import { emailComposeUrl, socialUrls } from "../../Datas/contactLinks.js";
 import {
   SiExpress,
   SiJavascript,
@@ -36,12 +37,12 @@ const stats = [
 ];
 
 const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/dhivakar-perumal/", icon: FaLinkedinIn, accent: "linkedin", external: true },
-  { label: "GitHub", href: "https://github.com/dhivakarperumal", icon: FaGithub, accent: "github", external: true },
-  { label: "WhatsApp", href: "https://wa.me/918940450960", icon: FaWhatsapp, accent: "whatsapp", external: true },
-  { label: "Email", href: "mailto:dhivakarp305@gmail.com", icon: SiGmail, accent: "email" },
-  { label: "Instagram", href: "https://www.instagram.com/dhivakar/", icon: FaInstagram, accent: "instagram", external: true },
-  { label: "Facebook", href: "https://www.facebook.com/fkdidf", icon: FaFacebookF, accent: "facebook", external: true },
+  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn, accent: "linkedin", external: true },
+  { label: "GitHub", href: socialUrls.github, icon: FaGithub, accent: "github", external: true },
+  { label: "WhatsApp", href: socialUrls.whatsapp, icon: FaWhatsapp, accent: "whatsapp", external: true },
+  { label: "Email", href: emailComposeUrl, icon: SiGmail, accent: "email", external: true },
+  { label: "Instagram", href: socialUrls.instagram, icon: FaInstagram, accent: "instagram", external: true },
+  { label: "Facebook", href: socialUrls.facebook, icon: FaFacebookF, accent: "facebook", external: true },
 ];
 
 function Hero() {

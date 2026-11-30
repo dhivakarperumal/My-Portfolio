@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import resumePdf from "../../../Datas/DHIVAKAR P.pdf";
 import { mobileAppCount, webAppCount } from "../../../Datas/projectStats.js";
+import { socialUrls } from "../../../Datas/contactLinks.js";
 import aboutImage from "../../../../public/Images/Modern Portrait with Orange Desk Glow.png";
 import PageContainer from "../../../CommenComponets/PageContainer.jsx";
 
@@ -75,19 +76,19 @@ function AboutIntro() {
               <a href={resumePdf} download="DHIVAKAR P.pdf" className="about-hero-resume">
                 <Send size={17} fill="currentColor" /> Download Resume
               </a>
-              <a href="https://github.com/dhivakarperumal" target="_blank" rel="noreferrer" className="about-hero-social">
+              <a href={socialUrls.github} target="_blank" rel="noreferrer" className="about-hero-social">
                 <FaGithub size={19} /> View GitHub
               </a>
-              <a href="https://www.linkedin.com/in/dhivakar-perumal/" target="_blank" rel="noreferrer" className="about-hero-social about-hero-linkedin">
+              <a href={socialUrls.linkedin} target="_blank" rel="noreferrer" className="about-hero-social about-hero-linkedin">
                 <FaLinkedin size={19} /> Connect on LinkedIn
               </a>
-              <a href="https://wa.me/918940450960" target="_blank" rel="noreferrer" className="about-hero-social">
+              <a href={socialUrls.whatsapp} target="_blank" rel="noreferrer" className="about-hero-social">
                 <FaWhatsapp size={19} /> WhatsApp
               </a>
-              <a href="https://www.instagram.com/dhivakar/" target="_blank" rel="noreferrer" className="about-hero-social">
+              <a href={socialUrls.instagram} target="_blank" rel="noreferrer" className="about-hero-social">
                 <FaInstagram size={19} /> Instagram
               </a>
-              <a href="https://www.facebook.com/fkdidf" target="_blank" rel="noreferrer" className="about-hero-social">
+              <a href={socialUrls.facebook} target="_blank" rel="noreferrer" className="about-hero-social">
                 <FaFacebookF size={19} /> Facebook
               </a>
             </div>

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { phoneCallUrl, whatsappUrl } from "../Datas/contactLinks.js";
 
 const FloatingActions = () => {
-  const whatsappNumber = "918940450960";
-  const phoneNumber = "+918940450960";
   const whatsappMessage = "Hi Dhivakar, I'd like to discuss a project.";
 
   const [visible, setVisible] = useState(false);
@@ -32,7 +31,7 @@ const FloatingActions = () => {
       >
         {/* WhatsApp Button */}
         <a
-          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
+          href={whatsappUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
@@ -46,7 +45,7 @@ const FloatingActions = () => {
 
         {/* Call Button */}
         <a
-          href={`tel:${phoneNumber}`}
+          href={phoneCallUrl}
           aria-label="Call Us"
           className="floating-btn call-btn"
         >

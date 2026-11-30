@@ -3,10 +3,18 @@ import { ArrowRight, CheckCircle2, Download, Mail, MapPin, Phone, GraduationCap,
 import resumePdf from "../../Datas/DHIVAKAR P.pdf";
 import logo from "../../../public/Images/photo.jpg";
 import PageContainer from "../../CommenComponets/PageContainer";
+import {
+  contactAddress,
+  emailComposeUrl,
+  phoneCallUrl,
+  phoneDisplayNumber,
+  socialUrls,
+  whatsappUrl,
+} from "../../Datas/contactLinks.js";
 
 const personalDetails = [
   { label: "Birthday", value: "30 May 2000", icon: Cake },
-  { label: "Address", value: "122 Sollaikkolaimedu, Asanambattu Road, Nayakkaneri Post, Ambur Tk, Tirupathur Dist 635802", icon: MapPin },
+  { label: "Address", value: contactAddress, icon: MapPin },
   { label: "Study", value: "K.S.R College of Engineering (Autonomous)", icon: GraduationCap },
   { label: "Study Period", value: "2021 — 2023", icon: GraduationCap },
   { label: "Location", value: "Tiruchengode, Tamil Nadu", icon: MapPin },
@@ -18,7 +26,7 @@ const personalDetails = [
   { label: "Undergraduate Period", value: "2018 — 2021", icon: GraduationCap },
   { label: "Undergraduate Location", value: "Ambur, Tamil Nadu", icon: MapPin },
   { label: "Undergraduate GPA", value: "7.4", icon: GraduationCap },
-  { label: "Phone", value: "+91 8940450960", icon: Phone },
+  { label: "Phone", value: phoneDisplayNumber, icon: Phone },
 ];
 
 function AboutPreview() {
@@ -46,9 +54,9 @@ function AboutPreview() {
           {contactOpen && (
             <div id="profile-contact-menu" className="about-profile-contact-menu">
               <strong>Let&apos;s connect</strong>
-              <a href="tel:+918940450960"><Phone size={15} /> +91 8940450960</a>
-              <a href="mailto:dhivakarp305@gmail.com"><Mail size={15} /> dhivakarp305@gmail.com</a>
-              <a href="https://wa.me/918940450960?text=Hello%20there!" target="_blank" rel="noreferrer">
+              <a href={phoneCallUrl}><Phone size={15} /> {phoneDisplayNumber}</a>
+              <a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={15} /> dhivakarp305@gmail.com</a>
+              <a href={whatsappUrl("Hello there!")} target="_blank" rel="noreferrer">
                 <MessageCircle size={15} /> Chat With Us
               </a>
             </div>
@@ -94,7 +102,7 @@ function AboutPreview() {
             <a href="#about" className="about-preview-primary">
               Discover More <ArrowRight size={17} />
             </a>
-            <a href="https://wa.me/918940450960?text=Hello%20there!" target="_blank" rel="noreferrer" className="about-preview-whatsapp">
+            <a href={whatsappUrl("Hello there!")} target="_blank" rel="noreferrer" className="about-preview-whatsapp">
               <Phone size={16} /> Chat With Us
             </a>
           </div>

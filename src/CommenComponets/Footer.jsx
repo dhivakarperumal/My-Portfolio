@@ -24,6 +24,14 @@ import {
 } from "react-icons/fa";
 import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
+import {
+  contactAddress,
+  emailComposeUrl,
+  mapsUrl,
+  phoneCallUrl,
+  phoneDisplayNumber,
+  socialUrls,
+} from "../Datas/contactLinks.js";
 
 const quickLinks = [
   { href: "#home", label: "Home", icon: Home },
@@ -44,14 +52,12 @@ const services = [
   { label: "Website Maintenance", icon: Wrench },
 ];
 
-const contactAddress = "122 Sollaikkolaimedu, Nayakkaneri Post, Ambur Tk, Tirupathur Dist 635802";
-
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/dhivakarperumal", icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/dhivakar-perumal/", icon: FaLinkedinIn },
-  { label: "Instagram", href: "https://www.instagram.com/dhivakar/", icon: FaInstagram },
-  { label: "WhatsApp", href: "https://wa.me/918940450960", icon: FaWhatsapp },
-  { label: "Facebook", href: "https://www.facebook.com/fkdidf", icon: FaFacebookF },
+  { label: "GitHub", href: socialUrls.github, icon: FaGithub },
+  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn },
+  { label: "Instagram", href: socialUrls.instagram, icon: FaInstagram },
+  { label: "WhatsApp", href: socialUrls.whatsapp, icon: FaWhatsapp },
+  { label: "Facebook", href: socialUrls.facebook, icon: FaFacebookF },
 ];
 
 function Footer() {
@@ -120,11 +126,11 @@ function Footer() {
           <div>
             <h3>Contact Me</h3>
             <ul className="portfolio-contact-links">
-              <li><a href="mailto:dhivakarp305@gmail.com"><Mail size={18} /> dhivakarp305@gmail.com</a></li>
-              <li><a href="tel:+918940450960"><Phone size={18} /> +91 8940450960</a></li>
+              <li><a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={18} /> dhivakarp305@gmail.com</a></li>
+              <li><a href={phoneCallUrl}><Phone size={18} /> {phoneDisplayNumber}</a></li>
               <li>
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(contactAddress)}`}
+                  href={mapsUrl()}
                   target="_blank"
                   rel="noreferrer"
                 >

@@ -20,6 +20,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
 import { useLocation, useNavigate } from "react-router-dom";
+import {
+  emailComposeUrl,
+  phoneCallUrl,
+  socialUrls,
+  whatsappUrl,
+} from "../Datas/contactLinks.js";
 
 const navLinks = [
   { href: "#home", label: "Home", icon: Home },
@@ -34,13 +40,13 @@ const navLinks = [
 const socialLinks = [
   {
     label: "WhatsApp",
-    href: "https://wa.me/918940450960?text=Hi%20Dhivakar,%20I'd%20like%20to%20discuss%20a%20project.",
+    href: whatsappUrl("Hi Dhivakar, I'd like to discuss a project."),
     icon: FaWhatsapp,
   },
-  { label: "Call", href: "tel:+918940450960", icon: FaPhoneAlt },
-  { label: "Email", href: "mailto:dhivakarp305@gmail.com", icon: Mail },
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: FaLinkedinIn },
-  { label: "GitHub", href: "https://github.com", icon: FaGithub },
+  { label: "Call", href: phoneCallUrl, icon: FaPhoneAlt },
+  { label: "Email", href: emailComposeUrl, icon: Mail },
+  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn },
+  { label: "GitHub", href: socialUrls.github, icon: FaGithub },
 ];
 
 function Navbar() {
@@ -363,7 +369,7 @@ function Navbar() {
                         key={label}
                         href={href}
                         target={
-                          href.startsWith("mailto:") || href.startsWith("tel:")
+                          href.startsWith("tel:")
                             ? undefined
                             : "_blank"
                         }
