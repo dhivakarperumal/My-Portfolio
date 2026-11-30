@@ -23,6 +23,7 @@ import { SiGmail } from "react-icons/si";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
 import {
   contactAddress,
+  emailAddress,
   emailComposeUrl,
   mapsUrl,
   phoneCallUrl,
@@ -48,7 +49,7 @@ const contactDetails = [
   },
   {
     title: "Email",
-    value: "dhivakarp305@gmail.com",
+    value: emailAddress,
     note: "I’ll respond as soon as I can",
     href: emailComposeUrl,
     icon: Mail,

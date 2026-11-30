@@ -1,5 +1,5 @@
-export const emailComposeUrl =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=dhivakarp305%40gmail.com";
+export const emailAddress = "dhivakarp305@gmail.com";
+export const emailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
 
 export const phoneNumber = "+918940450960";
 export const phoneDisplayNumber = "+91 8940450960";

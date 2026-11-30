@@ -26,6 +26,7 @@ import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
 import {
   contactAddress,
+  emailAddress,
   emailComposeUrl,
   mapsUrl,
   phoneCallUrl,
@@ -126,7 +127,7 @@ function Footer() {
           <div>
             <h3>Contact Me</h3>
             <ul className="portfolio-contact-links">
-              <li><a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={18} /> dhivakarp305@gmail.com</a></li>
+              <li><a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={18} /> {emailAddress}</a></li>
               <li><a href={phoneCallUrl}><Phone size={18} /> {phoneDisplayNumber}</a></li>
               <li>
                 <a

@@ -5,10 +5,10 @@ import logo from "../../../public/Images/photo.jpg";
 import PageContainer from "../../CommenComponets/PageContainer";
 import {
   contactAddress,
+  emailAddress,
   emailComposeUrl,
   phoneCallUrl,
   phoneDisplayNumber,
-  socialUrls,
   whatsappUrl,
 } from "../../Datas/contactLinks.js";
 
@@ -55,7 +55,7 @@ function AboutPreview() {
             <div id="profile-contact-menu" className="about-profile-contact-menu">
               <strong>Let&apos;s connect</strong>
               <a href={phoneCallUrl}><Phone size={15} /> {phoneDisplayNumber}</a>
-              <a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={15} /> dhivakarp305@gmail.com</a>
+              <a href={emailComposeUrl} target="_blank" rel="noreferrer"><Mail size={15} /> {emailAddress}</a>
               <a href={whatsappUrl("Hello there!")} target="_blank" rel="noreferrer">
                 <MessageCircle size={15} /> Chat With Us
               </a>
@@ -95,7 +95,7 @@ function AboutPreview() {
             ))}
             <div className="about-preview-detail about-preview-email">
               <Mail size={15} />
-              <span><small>Email</small><strong>dhivakarp305@gmail.com</strong></span>
+              <span><small>Email</small><strong>{emailAddress}</strong></span>
             </div>
           </div>
           <div className="about-preview-actions">

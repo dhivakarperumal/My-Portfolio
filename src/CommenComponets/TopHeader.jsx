@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
 import PageContainer from "./PageContainer";
 import {
+  emailAddress,
   emailComposeUrl,
   phoneCallUrl,
   phoneDisplayNumber,
@@ -32,7 +33,7 @@ function TopHeader() {
           </a>
           <a href={emailComposeUrl} target="_blank" rel="noreferrer">
             <span className="top-header-icon"><Mail size={17} /></span>
-            <span><small>Email Me</small><strong>dhivakarp305@gmail.com</strong></span>
+            <span><small>Email Me</small><strong>{emailAddress}</strong></span>
           </a>
         </div>
 
