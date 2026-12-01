@@ -26,14 +26,18 @@ function SkillCategoryCard({ category }) {
       </header>
 
       <div className="technology-category-skills">
-        {skills.map(({ name, icon: Icon, color }) => (
-          <div className="technology-skill" key={name}>
-            <span className="technology-skill-icon">
-              <Icon size={34} color={color} aria-hidden="true" />
-            </span>
-            <span className="technology-skill-name">{name}</span>
-          </div>
-        ))}
+        {skills.map(({ name, icon: Icon, color }) => {
+          const isNeutralIcon = color === "#f8fafc";
+
+          return (
+            <div className="technology-skill" key={name}>
+              <span className={`technology-skill-icon${isNeutralIcon ? " is-neutral" : ""}`}>
+                <Icon size={34} color={isNeutralIcon ? undefined : color} aria-hidden="true" />
+              </span>
+              <span className="technology-skill-name">{name}</span>
+            </div>
+          );
+        })}
       </div>
 
       <span className="technology-category-symbol" aria-hidden="true">

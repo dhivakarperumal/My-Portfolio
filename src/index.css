@@ -1869,7 +1869,7 @@ html.portfolio-aos-enabled .skill-track span.portfolio-aos-visible { transform: 
 
 .hero-name {
   margin-bottom: 8px;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   font-weight: 600;
 }
@@ -2151,7 +2151,7 @@ html.portfolio-aos-enabled .skill-track span.portfolio-aos-visible { transform: 
   border: 1px solid rgba(168, 85, 247, .36);
   border-radius: 14px;
   background: rgba(5, 8, 22, .88);
-  color: var(--text);
+  color: #f8fafc;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .24);
 }
 

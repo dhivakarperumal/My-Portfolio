@@ -249,6 +249,10 @@
   max-height: 68%;
 }
 
+.technology-skill-icon.is-neutral {
+  color: #f8fafc;
+}
+
 .technology-skill-name {
   max-width: 100%;
   overflow: hidden;
@@ -565,6 +569,10 @@
   border-color: #e2e8f0;
   background: linear-gradient(145deg, #fff, #f1f5f9);
   box-shadow: 0 6px 14px rgba(15, 23, 42, .08);
+}
+
+[data-theme="light"] .technology-skill-icon.is-neutral {
+  color: #334155;
 }
 
 [data-theme="light"] .technology-orbit-ring {
