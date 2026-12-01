@@ -24,8 +24,8 @@ function TechnologyShowcase() {
         </header>
 
         <div className="technology-showcase-layout">
-          {technologyCategories.map((category) => (
-            <SkillCategoryCard category={category} key={category.id} />
+          {technologyCategories.map((category, index) => (
+            <SkillCategoryCard category={category} index={index} key={category.id} />
           ))}
           <TechnologyOrbit />
         </div>

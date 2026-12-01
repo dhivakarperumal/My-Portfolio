@@ -138,6 +138,8 @@
 }
 
 .projects-filter {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -150,7 +152,25 @@
   color: #cbd5e1;
   font-size: .75rem;
   font-weight: 650;
-  transition: color .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  transition: color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.projects-filter-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.projects-filter-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, #fb923c, #f97316 45%, #d946ef);
+  box-shadow: 0 0 20px rgba(249, 115, 22, .28);
 }
 
 .projects-filter:hover {
@@ -160,9 +180,8 @@
 
 .projects-filter.is-active {
   border-color: transparent;
-  background: linear-gradient(105deg, #fb923c, #f97316 45%, #d946ef);
+  background: transparent;
   color: #fff;
-  box-shadow: 0 0 20px rgba(249, 115, 22, .28);
 }
 
 /* =========================================================
@@ -187,6 +206,21 @@
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s ease,
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.09) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  content: "";
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  transform: translateX(130%);
 }
 
 .project-card:hover {
@@ -683,7 +717,7 @@
 
 [data-theme="light"] .projects-filter.is-active {
   border-color: transparent;
-  background: linear-gradient(105deg, #fb923c, #f97316 45%, #d946ef);
+  background: transparent;
   color: #fff;
 }
 
@@ -906,9 +940,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
+  .project-card::before,
   .project-card-media img,
   .projects-filter,
-  .project-footer-link {
+  .project-footer-link,
+  .project-live-dot {
+    animation: none;
     transition: none;
   }
 }

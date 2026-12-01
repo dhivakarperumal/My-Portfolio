@@ -3,6 +3,7 @@ import {
   CalendarDays,
   MapPin,
 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import PageContainer from "../../CommenComponets/PageContainer";
 import {
   experienceContent,
@@ -13,6 +14,8 @@ import {
 import "./Experience.css";
 
 function Experience() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="experience" className="experience-page">
       <div className="experience-glow experience-glow-left" />
@@ -33,7 +36,14 @@ function Experience() {
         </header>
 
         <div className="experience-layout">
-          <aside className="experience-highlights" aria-label="Career highlights">
+          <motion.aside
+            className="experience-highlights"
+            aria-label="Career highlights"
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -24 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="experience-years">
               <span className="experience-years-icon">
                 <BriefcaseBusiness size={25} />
@@ -64,15 +74,19 @@ function Experience() {
               {experienceContent.quote}
               <i />
             </blockquote>
-          </aside>
+          </motion.aside>
 
           <div className="experience-timeline">
-            {experiences.map((item) => {
+            {experiences.map((item, index) => {
               const Icon = item.icon;
               return (
-                <article
+                <motion.article
                   className={`experience-card is-${item.accent}`}
                   key={item.title}
+                  initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  transition={{ duration: 0.5, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="experience-period">
                     <strong>{item.period.split(" — ")[0]}</strong>
@@ -107,7 +121,7 @@ function Experience() {
                       )}
                     </div>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

@@ -66,6 +66,12 @@
   place-items: start end;
   color: #fb923c;
   transform: rotate(-18deg);
+  animation: contact-plane-float 5.5s ease-in-out infinite;
+}
+
+@keyframes contact-plane-float {
+  0%, 100% { transform: rotate(-18deg) translate(0, 0); }
+  50% { transform: rotate(-14deg) translate(6px, -8px); }
 }
 
 .contact-flight-path::before {
@@ -358,7 +364,15 @@ a.contact-detail-card:hover {
   background: #f97316;
 }
 
-.contact-laptop-screen > svg { filter: drop-shadow(0 0 9px rgba(139,92,246,.7)); }
+.contact-laptop-screen > svg {
+  filter: drop-shadow(0 0 9px rgba(139,92,246,.7));
+  animation: contact-laptop-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes contact-laptop-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 9px rgba(139,92,246,.7)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 16px rgba(249,115,22,.75)); }
+}
 .contact-laptop-base {
   width: 171px;
   height: 8px;
@@ -537,6 +551,8 @@ a.contact-detail-card:hover {
 }
 
 .contact-submit {
+  position: relative;
+  overflow: hidden;
   display: flex;
   min-height: 45px;
   grid-column: 1 / -1;
@@ -551,6 +567,28 @@ a.contact-detail-card:hover {
   font-weight: 800;
   box-shadow: 0 8px 24px rgba(217, 70, 239, .2);
   transition: filter .18s ease, transform .18s ease;
+}
+
+.contact-submit::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .3) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  content: "";
+  pointer-events: none;
+}
+
+.contact-submit:hover::before {
+  transform: translateX(120%);
+}
+
+.contact-submit-icon {
+  transition: transform .2s ease;
+}
+
+.contact-submit:hover .contact-submit-icon {
+  transform: translate(2px, -2px);
 }
 
 .contact-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -701,5 +739,9 @@ a.contact-detail-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .contact-detail-card,
   .contact-social-links a,
-  .contact-submit { transition: none; }
+  .contact-submit,
+  .contact-submit::before,
+  .contact-submit-icon { transition: none; }
+  .contact-flight-path,
+  .contact-laptop-screen > svg { animation: none; }
 }

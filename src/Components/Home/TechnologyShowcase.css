@@ -324,6 +324,16 @@
     linear-gradient(145deg, #f97316, #f472b6 48%, #8b5cf6) border-box;
   box-shadow: 0 0 17px rgba(249, 115, 22, .29), inset 0 0 23px rgba(139, 92, 246, .12);
   text-align: center;
+  animation: technology-core-pulse 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes technology-core-pulse {
+  0% {
+    box-shadow: 0 0 18px rgba(249, 115, 22, .24), inset 0 0 20px rgba(139, 92, 246, .1);
+  }
+  100% {
+    box-shadow: 0 0 34px rgba(249, 115, 22, .45), inset 0 0 28px rgba(139, 92, 246, .22);
+  }
 }
 
 .technology-orbit-core::before {
@@ -794,6 +804,7 @@
 @media (prefers-reduced-motion: reduce) {
   .technology-orbit-ring,
   .technology-orbit-bubble,
+  .technology-orbit-core,
   .technology-skill,
   .technology-skill-icon,
   .technology-category,

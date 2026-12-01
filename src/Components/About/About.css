@@ -80,6 +80,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 115, 13, .78), rgba(235, 70, 18, .42) 58%, transparent 72%);
   filter: blur(1px);
+  animation: about-glow-pulse 5.5s ease-in-out infinite alternate;
 }
 
 .about-portrait-orbit {
@@ -89,6 +90,17 @@
   border: 1px dashed rgba(249, 115, 22, .76);
   border-radius: 50%;
   transform: rotate(-18deg) scaleX(.86);
+  animation: about-orbit-spin 28s linear infinite;
+}
+
+@keyframes about-glow-pulse {
+  0% { opacity: 0.72; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes about-orbit-spin {
+  from { transform: rotate(-18deg) scaleX(.86) rotate(0deg); }
+  to { transform: rotate(-18deg) scaleX(.86) rotate(360deg); }
 }
 
 .about-portrait {
@@ -259,6 +271,17 @@
   border-radius: 14px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--stat-color) 7%, #080d1b), rgba(8, 13, 27, .94));
   box-shadow: inset 0 0 22px color-mix(in srgb, var(--stat-color) 4%, transparent);
+  transition: transform .25s cubic-bezier(.16, 1, .3, 1), border-color .25s ease, box-shadow .25s ease;
+}
+
+.about-hero-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--stat-color);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--stat-color) 16%, transparent);
+}
+
+.about-hero-stat:hover > span {
+  transform: scale(1.1) rotate(-6deg);
 }
 
 .about-hero-stat-orange { --stat-color: #f97316; }
@@ -276,6 +299,7 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--stat-color) 12%, #090e20);
   color: var(--stat-color);
+  transition: transform .25s ease;
 }
 
 .about-hero-stat > strong {
@@ -376,6 +400,26 @@
     linear-gradient(140deg, color-mix(in srgb, var(--principle-color) 8%, transparent), transparent 53%),
     linear-gradient(145deg, rgba(13, 18, 35, .97), rgba(5, 10, 23, .98));
   box-shadow: inset 0 0 28px color-mix(in srgb, var(--principle-color) 4%, transparent);
+  transition: border-color .28s ease, box-shadow .28s ease;
+}
+
+.about-principle::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, .07) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  content: "";
+  pointer-events: none;
+}
+
+.about-principle:hover::before {
+  transform: translateX(120%);
+}
+
+.about-principle:hover {
+  border-color: var(--principle-color);
+  box-shadow: 0 18px 36px -10px color-mix(in srgb, var(--principle-color) 24%, transparent);
 }
 
 .about-principle-orange { --principle-color: #f97316; }
@@ -402,6 +446,12 @@
   background: color-mix(in srgb, var(--principle-color) 18%, #090e20);
   color: var(--principle-color);
   box-shadow: 0 0 20px color-mix(in srgb, var(--principle-color) 29%, transparent);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s ease;
+}
+
+.about-principle:hover .about-principle-icon {
+  transform: scale(1.1) rotate(-6deg);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--principle-color) 48%, transparent);
 }
 
 .about-principle h3 {
@@ -426,6 +476,25 @@
   border-radius: 5px;
   background: var(--principle-color);
   box-shadow: 0 0 10px var(--principle-color);
+  transition: width .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+.about-principle:hover .about-principle-underline {
+  width: 82px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait-glow,
+  .about-portrait-orbit {
+    animation: none;
+  }
+  .about-hero-stat,
+  .about-principle,
+  .about-principle::before,
+  .about-principle-icon,
+  .about-principle-underline {
+    transition: none;
+  }
 }
 
 @media (max-width: 1050px) {

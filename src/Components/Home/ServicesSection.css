@@ -136,6 +136,21 @@
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.service-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.08) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  content: "";
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  transform: translateX(130%);
+}
+
 /* Accent Color Variations */
 .service-card.is-orange { --service-accent: #f97316; --service-accent-rgb: 249, 115, 22; }
 .service-card.is-violet { --service-accent: #a855f7; --service-accent-rgb: 168, 85, 247; }
@@ -195,7 +210,7 @@
 }
 
 .service-card:hover .service-icon-box {
-  transform: scale(1.08);
+  transform: scale(1.1) rotate(-6deg);
   box-shadow: 0 8px 24px rgba(var(--service-accent-rgb), 0.32);
 }
 
@@ -695,6 +710,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .service-card,
+  .service-card::before,
   .service-icon-box,
   .service-corner-btn,
   .service-cta-btn,

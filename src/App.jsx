@@ -97,7 +97,12 @@ function ScrollAnimations() {
       "footer a",
       "footer button",
     ].join(", ");
-    const targets = Array.from(document.querySelectorAll(selector));
+    const targets = Array.from(document.querySelectorAll(selector)).filter(
+      (element) =>
+        !element.closest(
+          ".hero-section, .projects-grid, .projects-filters, .services-grid, .about-principles, .technology-showcase-layout, .experience-timeline"
+        )
+    );
     const observer = new IntersectionObserver(
       (entries, currentObserver) => {
         entries.forEach((entry) => {

@@ -22,6 +22,7 @@ import {
   Webhook,
 } from "lucide-react";
 import PageContainer from "../../CommenComponets/PageContainer.jsx";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import "./ServicesSection.css";
 
@@ -148,6 +149,8 @@ const process = [
 ];
 
 function ServicesSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="services" className="services-section" aria-labelledby="services-title">
       <div className="services-decoration services-decoration-left" aria-hidden="true" />
@@ -168,10 +171,13 @@ function ServicesSection() {
         {/* 4-Cards Per Row Grid Layout */}
         <div className="services-grid">
           {services.map(({ number, title, tagline, description, points, icon: Icon, badge: Badge, accent }, index) => (
-            <article
+            <motion.article
               className={`service-card is-${accent}`}
               key={title}
-              style={{ "--card-index": index }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.48, delay: (index % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Corner Ambient Glow */}
               <div className="service-card-ambient" aria-hidden="true" />
@@ -226,28 +232,41 @@ function ServicesSection() {
                   <ArrowRight size={14} className="service-cta-arrow" />
                 </Link>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
         {/* Work Process */}
-        <div className="services-process">
+        <motion.div
+          className="services-process"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="services-process-heading">
             <span className="services-eyebrow"><Rocket size={14} /> My Work Process</span>
           </div>
           <div className="services-process-grid">
-            {process.map(({ number, title, description, icon: Icon, accent }) => (
-              <article className={`services-process-step is-${accent}`} key={number}>
+            {process.map(({ number, title, description, icon: Icon, accent }, index) => (
+              <motion.article
+                className={`services-process-step is-${accent}`}
+                key={number}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: 0.08 + index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <span className="services-process-icon"><Icon size={27} /></span>
                 <div className="services-process-copy">
                   <span className="services-process-number">{number}</span>
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
-        </div>
+        </motion.div>
       </PageContainer>
     </section>
   );

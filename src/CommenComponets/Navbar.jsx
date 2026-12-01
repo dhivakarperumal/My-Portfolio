@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import logo from "../../public/Images/logo.png";
 import PageContainer from "./PageContainer";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -67,6 +67,12 @@ function Navbar() {
   const [activeLink, setActiveLink] = useState(
     () => window.location.hash || "#home"
   );
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const toggleTheme = () => {
     const nextIsLight = !isLight;
@@ -279,6 +285,13 @@ function Navbar() {
         </PageContainer>
       </nav>
 
+      {/* Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX, transformOrigin: "0% 50%" }}
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 shadow-[0_0_10px_rgba(249,115,22,0.55)]"
+      />
+
       {/* Modern Sleek Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -308,13 +321,16 @@ function Navbar() {
               <div className="mx-auto flex w-full max-w-sm flex-col">
                 {/* Navigation Links List */}
                 <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
-                  {navLinks.map((link) => {
+                  {navLinks.map((link, index) => {
                     const active = activeLink === link.href;
                     const Icon = link.icon;
                     return (
-                      <a
+                      <motion.a
                         key={link.href}
                         href={link.href}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.22, delay: 0.04 + index * 0.04, ease: [0.22, 1, 0.36, 1] }}
                         onClick={(event) => handleLinkClick(event, link.href)}
                         className={`group flex items-center justify-between rounded-xl px-4 py-2.5 transition-all duration-200 ${
                           active
@@ -347,7 +363,7 @@ function Navbar() {
                             />
                           )}
                         </div>
-                      </a>
+                      </motion.a>
                     );
                   })}
                 </nav>

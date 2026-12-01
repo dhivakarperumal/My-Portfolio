@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import {
   BriefcaseBusiness,
@@ -91,6 +92,7 @@ function ContactSection() {
   const [messageLength, setMessageLength] = useState(0);
   const [formStatus, setFormStatus] = useState(null);
   const [isSending, setIsSending] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -296,18 +298,33 @@ function ContactSection() {
                   <span className="contact-character-count">{messageLength}/500</span>
                 </div>
               </div>
-              <button className="contact-submit" type="submit" disabled={isSending}>
-                <Send size={19} /> {isSending ? "Sending..." : "Send Message"}
-              </button>
+              <motion.button
+                className="contact-submit"
+                type="submit"
+                disabled={isSending}
+                whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              >
+                <Send size={19} className="contact-submit-icon" /> {isSending ? "Sending..." : "Send Message"}
+              </motion.button>
               <p className="contact-form-note">
                 Your message will be sent directly through EmailJS.
               </p>
-              <p
-                className={`contact-form-status${formStatus?.type === "error" ? " is-error" : ""}`}
-                aria-live="polite"
-              >
-                {formStatus?.message || ""}
-              </p>
+              <AnimatePresence mode="wait">
+                {formStatus?.message && (
+                  <motion.p
+                    key={formStatus.message}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25 }}
+                    className={`contact-form-status${formStatus.type === "error" ? " is-error" : ""}`}
+                    aria-live="polite"
+                  >
+                    {formStatus.message}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </form>
 
             <div className="contact-trust-row">

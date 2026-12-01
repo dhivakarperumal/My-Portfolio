@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Images,
@@ -237,6 +238,7 @@ function matchesFilter(project, filter) {
 function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const visibleProjects = useMemo(() => {
     return allProjects.filter((project) => matchesFilter(project, activeFilter));
@@ -264,27 +266,50 @@ function ProjectsSection() {
         </header>
 
         <div className="projects-filters" aria-label="Filter projects">
-          {filters.map(({ id, label, icon: Icon }) => (
-            <button
-              className={`projects-filter${activeFilter === id ? " is-active" : ""}`}
-              type="button"
-              key={id}
-              onClick={() => setActiveFilter(id)}
-              aria-pressed={activeFilter === id}
-            >
-              <Icon size={16} />
-              {label}
-            </button>
-          ))}
+          {filters.map(({ id, label, icon: Icon }) => {
+            const isActive = activeFilter === id;
+            return (
+              <motion.button
+                className={`projects-filter${isActive ? " is-active" : ""}`}
+                type="button"
+                key={id}
+                onClick={() => setActiveFilter(id)}
+                aria-pressed={isActive}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="projects-active-filter-pill"
+                    className="projects-filter-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="projects-filter-content">
+                  <Icon size={16} />
+                  {label}
+                </span>
+              </motion.button>
+            );
+          })}
         </div>
 
-        <div className="projects-grid">
-          {visibleProjects.map((project, index) => (
-            <article
-              className={`project-card is-${project.type}`}
-              key={project.id}
-              style={{ "--project-index": index }}
-            >
+        <motion.div className="projects-grid" layout={!shouldReduceMotion}>
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <motion.article
+                layout={!shouldReduceMotion}
+                className={`project-card is-${project.type}`}
+                key={project.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
+                animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.93 }}
+                transition={{
+                  duration: 0.36,
+                  delay: Math.min(index, 7) * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
               {/* Image & Media Container */}
               <div className="project-card-media">
                 <img
@@ -393,9 +418,10 @@ function ProjectsSection() {
 
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
       </PageContainer>
       {selectedProject && (
