@@ -153,37 +153,38 @@ function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (loading) {
-    return <Loader />;
-  }
-
   return (
     <>
       <HashSectionScroller />
-      <ScrollAnimations />
-      <AnimatePresence>
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="flex flex-col min-h-screen"
-        >
-          <Navbar />
+      {!loading && <ScrollAnimations />}
+      <AnimatePresence mode="wait">
+        {loading ? (
+          <Loader key="portfolio-loader" />
+        ) : (
+          <motion.div
+            key="portfolio-shell"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="flex flex-col min-h-screen"
+          >
+            <Navbar />
 
-          <ScrollNavigator />
-          <main className="flex-grow relative">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/contact" element={<Home />} />
-            </Routes>
-          </main>
+            <ScrollNavigator />
+            <main className="flex-grow relative">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/contact" element={<Home />} />
+              </Routes>
+            </main>
 
-          <ScrollReveal>
-            <Footer />
-          </ScrollReveal>
+            <ScrollReveal>
+              <Footer />
+            </ScrollReveal>
 
-          <FloatingActions />
-        </motion.div>
+            <FloatingActions />
+          </motion.div>
+        )}
       </AnimatePresence>
     </>
   );

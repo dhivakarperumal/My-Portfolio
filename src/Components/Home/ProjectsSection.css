@@ -199,10 +199,13 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.22);
   border-radius: 16px;
-  background: linear-gradient(180deg, rgba(16, 24, 46, 0.88) 0%, rgba(7, 11, 24, 0.98) 100%);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.14), transparent 55%),
+    radial-gradient(circle at 12% 90%, rgba(168, 85, 247, 0.12), transparent 55%),
+    linear-gradient(155deg, rgba(18, 26, 52, 0.94) 0%, rgba(7, 11, 24, 0.98) 100%);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px rgba(255, 255, 255, 0.05);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s ease,
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -361,7 +364,7 @@
   justify-content: space-between;
   flex: 1;
   padding: 16px 16px 16px;
-  background: linear-gradient(180deg, rgba(14, 20, 38, 0.5) 0%, rgba(7, 11, 24, 0.9) 100%);
+  background: transparent;
 }
 
 .project-card-main {
@@ -727,8 +730,11 @@
 }
 
 [data-theme="light"] .project-card {
-  border-color: rgba(226, 232, 240, 0.9);
-  background: #ffffff;
+  border-color: rgba(249, 115, 22, 0.22);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(249, 115, 22, 0.1), transparent 55%),
+    radial-gradient(circle at 12% 90%, rgba(168, 85, 247, 0.08), transparent 55%),
+    linear-gradient(155deg, rgba(255, 247, 237, 0.72) 0%, #ffffff 55%, rgba(250, 245, 255, 0.85) 100%);
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
@@ -742,7 +748,7 @@
 }
 
 [data-theme="light"] .project-card-body {
-  background: #ffffff;
+  background: transparent;
 }
 
 [data-theme="light"] .project-card-title {
@@ -840,17 +846,30 @@
     font-size: 0.8rem;
   }
   .projects-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
     gap: 8px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .projects-filters::-webkit-scrollbar {
+    display: none;
   }
   .projects-filter {
-    width: 100%;
-    min-width: 0;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
     min-height: 42px;
     gap: 6px;
     padding-inline: 8px;
     font-size: 0.72rem;
+    scroll-snap-align: start;
   }
   .project-footer-link {
     min-height: 44px;
