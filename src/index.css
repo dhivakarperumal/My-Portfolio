@@ -85,10 +85,12 @@
 /* ========================================
    3. RESET & GLOBAL STYLES
 ======================================== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -2435,8 +2437,10 @@ html.portfolio-aos-enabled .skill-track span.portfolio-aos-visible { transform: 
 }
 
 .portfolio-navbar {
-  border-bottom: 1px solid rgba(249, 115, 22, .18);
-  background: rgba(5, 7, 13, .96);
+  border-bottom: 1px solid rgba(249, 115, 22, .2);
+  background: rgba(5, 8, 22, .95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   color: var(--text);
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
@@ -2506,13 +2510,26 @@ html.portfolio-aos-enabled .skill-track span.portfolio-aos-visible { transform: 
 }
 
 .portfolio-mobile-menu {
-  border-color: rgba(249, 115, 22, .2);
-  background: rgba(6, 9, 20, 0.96);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  padding: 32px 20px 48px;
+  border-color: rgba(249, 115, 22, .22);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 90%, rgba(168, 85, 247, 0.12), transparent 44%),
+    rgba(5, 8, 22, 0.98);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+  padding: 20px 18px 28px;
   box-sizing: border-box;
+}
+
+.portfolio-mobile-section-label {
+  display: block;
+  padding: 0 6px 8px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .portfolio-mobile-menu::-webkit-scrollbar {
@@ -2549,18 +2566,44 @@ body.mobile-menu-open .floating-actions-container {
 }
 
 .portfolio-mobile-link {
-  color: var(--text-secondary);
-  transition: all var(--transition);
+  color: #cbd5e1;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  padding: 10px 12px;
+  transition: all 0.22s ease;
 }
 
 .portfolio-mobile-link:hover {
   color: #fb923c;
-  background: rgba(249, 115, 22, .08);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .portfolio-mobile-link-active {
-  background: rgba(249, 115, 22, .12) !important;
+  border-color: rgba(249, 115, 22, 0.45) !important;
+  background: linear-gradient(95deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.06) 65%, rgba(168, 85, 247, 0.06)) !important;
   color: #fb923c !important;
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.14);
+}
+
+.portfolio-mobile-resume-btn {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(15, 23, 42, 0.85));
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.22s ease;
+}
+
+.portfolio-mobile-resume-btn:hover {
+  border-color: rgba(249, 115, 22, 0.6);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(168, 85, 247, 0.16));
+  transform: translateY(-1px);
 }
 
 .portfolio-mobile-toggle:focus-visible,
@@ -2571,10 +2614,10 @@ body.mobile-menu-open .floating-actions-container {
 }
 
 .portfolio-mobile-social-icon {
-  border: 1px solid rgba(249, 115, 22, 0.25);
-  background: rgba(249, 115, 22, 0.06);
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  transition: all 0.22s ease;
 }
 
 .portfolio-mobile-social-icon:hover {
@@ -2582,7 +2625,37 @@ body.mobile-menu-open .floating-actions-container {
   background: rgba(249, 115, 22, 0.18);
   border-color: rgba(249, 115, 22, 0.55);
   color: #fb923c;
-  box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
+}
+
+.portfolio-mobile-social-icon.is-whatsapp {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+}
+
+.portfolio-mobile-social-icon.is-call {
+  border-color: rgba(14, 165, 233, 0.35);
+  background: rgba(14, 165, 233, 0.1);
+  color: #38bdf8;
+}
+
+.portfolio-mobile-social-icon.is-email {
+  border-color: rgba(249, 115, 22, 0.35);
+  background: rgba(249, 115, 22, 0.1);
+  color: #fb923c;
+}
+
+.portfolio-mobile-social-icon.is-linkedin {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(2, 132, 199, 0.15);
+  color: #38bdf8;
+}
+
+.portfolio-mobile-social-icon.is-github {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.1);
+  color: #e2e8f0;
 }
 
 .portfolio-footer {
@@ -2886,9 +2959,12 @@ body.mobile-menu-open .floating-actions-container {
 }
 
 [data-theme="light"] .portfolio-mobile-menu {
-  border-color: rgba(249, 115, 22, .2);
-  background: #08090e;
-  padding: 32px 20px 48px;
+  border-color: rgba(249, 115, 22, .22);
+  background:
+    radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 90%, rgba(168, 85, 247, 0.12), transparent 44%),
+    #08090e;
+  padding: 20px 18px 28px;
   box-sizing: border-box;
 }
 

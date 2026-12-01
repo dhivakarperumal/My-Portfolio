@@ -3,6 +3,7 @@ import {
   Award,
   BriefcaseBusiness,
   ChevronRight,
+  Download,
   FolderGit2,
   Home,
   Layers,
@@ -18,6 +19,7 @@ import {
 import { FaGithub, FaLinkedinIn, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import logo from "../../public/Images/logo.png";
+import resumePdf from "../Datas/DHIVAKAR P.pdf";
 import PageContainer from "./PageContainer";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -42,11 +44,12 @@ const socialLinks = [
     label: "WhatsApp",
     href: whatsappUrl("Hi Dhivakar, I'd like to discuss a project."),
     icon: FaWhatsapp,
+    accent: "whatsapp",
   },
-  { label: "Call", href: phoneCallUrl, icon: FaPhoneAlt },
-  { label: "Email", href: emailComposeUrl, icon: Mail },
-  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn },
-  { label: "GitHub", href: socialUrls.github, icon: FaGithub },
+  { label: "Call", href: phoneCallUrl, icon: FaPhoneAlt, accent: "call" },
+  { label: "Email", href: emailComposeUrl, icon: Mail, accent: "email" },
+  { label: "LinkedIn", href: socialUrls.linkedin, icon: FaLinkedinIn, accent: "linkedin" },
+  { label: "GitHub", href: socialUrls.github, icon: FaGithub, accent: "github" },
 ];
 
 function Navbar() {
@@ -308,7 +311,7 @@ function Navbar() {
               aria-hidden="true"
             />
 
-            {/* Menu Sheet with Generous Padding & Max Width */}
+            {/* Menu Sheet with Balanced Vertical Spacing */}
             <motion.div
               key="mobile-menu"
               id="portfolio-mobile-menu"
@@ -316,86 +319,100 @@ function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="portfolio-mobile-menu fixed left-0 right-0 top-[64px] z-50 h-[calc(100dvh-64px)] w-screen max-w-none overflow-y-auto overscroll-contain border-b border-orange-500/20 px-6 py-6 shadow-2xl sm:top-[68px] sm:h-[calc(100dvh-68px)] lg:hidden"
+              className="portfolio-mobile-menu fixed left-0 right-0 top-[64px] z-50 h-[calc(100dvh-64px)] w-screen max-w-none overflow-y-auto overscroll-contain border-b border-orange-500/20 shadow-2xl sm:top-[68px] sm:h-[calc(100dvh-68px)] lg:hidden"
             >
-              <div className="mx-auto flex w-full max-w-sm flex-col">
-                {/* Navigation Links List */}
-                <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
-                  {navLinks.map((link, index) => {
-                    const active = activeLink === link.href;
-                    const Icon = link.icon;
-                    return (
-                      <motion.a
-                        key={link.href}
-                        href={link.href}
-                        initial={{ opacity: 0, x: -16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.22, delay: 0.04 + index * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                        onClick={(event) => handleLinkClick(event, link.href)}
-                        className={`group flex items-center justify-between rounded-xl px-4 py-2.5 transition-all duration-200 ${
-                          active
-                            ? "portfolio-mobile-link-active border border-orange-500/40 bg-gradient-to-r from-orange-500/20 via-orange-500/10 to-transparent text-orange-400 font-bold shadow-[0_0_15px_rgba(249,115,22,0.12)]"
-                            : "portfolio-mobile-link border border-transparent text-slate-300 hover:text-orange-400 hover:bg-white/[0.04]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <div
-                            className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
-                              active
-                                ? "bg-orange-500 text-slate-950 shadow-md shadow-orange-500/30"
-                                : "bg-white/[0.05] text-slate-400 group-hover:bg-orange-500/15 group-hover:text-orange-400"
-                            }`}
-                          >
-                            <Icon size={18} />
+              <div className="mx-auto flex min-h-full w-full max-w-sm flex-col justify-between gap-6">
+                {/* Navigation Links */}
+                <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
+                    {navLinks.map((link, index) => {
+                      const active = activeLink === link.href;
+                      const Icon = link.icon;
+                      return (
+                        <motion.a
+                          key={link.href}
+                          href={link.href}
+                          initial={{ opacity: 0, x: -14 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.22, delay: 0.03 + index * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                          onClick={(event) => handleLinkClick(event, link.href)}
+                          className={`group flex items-center justify-between ${
+                            active
+                              ? "portfolio-mobile-link portfolio-mobile-link-active font-bold"
+                              : "portfolio-mobile-link"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <div
+                              className={`flex h-9 w-9 items-center justify-center rounded-[10px] transition-all ${
+                                active
+                                  ? "bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-md shadow-orange-500/30"
+                                  : "bg-white/[0.06] text-slate-400 group-hover:bg-orange-500/15 group-hover:text-orange-400"
+                              }`}
+                            >
+                              <Icon size={17} />
+                            </div>
+                            <span className="text-[15px] font-semibold tracking-wide">
+                              {link.label}
+                            </span>
                           </div>
-                          <span className="text-[15px] font-semibold tracking-wide">
-                            {link.label}
-                          </span>
-                        </div>
 
-                        <div className="flex items-center gap-2">
-                          {active ? (
-                            <span className="h-2 w-2 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]" />
-                          ) : (
-                            <ChevronRight
-                              size={17}
-                              className="text-slate-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-orange-400"
-                            />
-                          )}
-                        </div>
-                      </motion.a>
-                    );
-                  })}
+                          <div className="flex items-center gap-2 pr-1">
+                            {active ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-400">
+                                <span className="h-1.5 w-1.5 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]" />
+                                Active
+                              </span>
+                            ) : (
+                              <ChevronRight
+                                size={17}
+                                className="text-slate-500 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-orange-400"
+                              />
+                            )}
+                          </div>
+                        </motion.a>
+                      );
+                    })}
                 </nav>
 
-                {/* Bottom Actions: Resume CTA & Direct Contact Row */}
-                <div className="mt-5 flex flex-col gap-4 border-t border-orange-500/15 pt-5">
-                  <a
-                    href="#contact"
-                    onClick={(event) => handleLinkClick(event, "#contact")}
-                    className="portfolio-resume-button mt-2 mb-1 flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-bold shadow-lg transition-all active:scale-[0.98]"
-                  >
-                    <span>Hire Me</span>
-                    <BriefcaseBusiness size={18} className="portfolio-resume-icon" />
-                  </a>
+                {/* Bottom Actions: Hire Me, Download Resume & Branded Social Tiles */}
+                <div className="flex flex-col gap-4 border-t border-white/[0.08] pt-5">
+                  <div className="grid grid-cols-2 gap-3">
+                    <a
+                      href="#contact"
+                      onClick={(event) => handleLinkClick(event, "#contact")}
+                      className="portfolio-resume-button flex min-h-[46px] !min-w-0 items-center justify-center gap-2 rounded-[13px] px-4 text-sm font-bold shadow-lg transition-all active:scale-[0.98]"
+                    >
+                      <span>Hire Me</span>
+                      <BriefcaseBusiness size={17} className="portfolio-resume-icon" />
+                    </a>
 
-                  <div className="flex items-center justify-center gap-3 pt-1">
-                    {socialLinks.map(({ label, href, icon: SIcon }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target={
-                          href.startsWith("tel:")
-                            ? undefined
-                            : "_blank"
-                        }
-                        rel="noreferrer"
-                        aria-label={label}
-                        className="portfolio-mobile-social-icon flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/5 text-slate-300 transition-all hover:scale-110 hover:border-orange-500/50 hover:bg-orange-500/20 hover:text-orange-400 active:scale-95"
-                      >
-                        <SIcon size={17} />
-                      </a>
-                    ))}
+                    <a
+                      href={resumePdf}
+                      download="DHIVAKAR P.pdf"
+                      onClick={closeMobileMenu}
+                      className="portfolio-mobile-resume-btn px-4 active:scale-[0.98]"
+                    >
+                      <Download size={16} />
+                      <span>Resume</span>
+                    </a>
+                  </div>
+
+                  <div className="pt-1">
+                    <span className="portfolio-mobile-section-label text-center">Quick Connect</span>
+                    <div className="flex items-center justify-between gap-2.5">
+                      {socialLinks.map(({ label, href, icon: SIcon, accent }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target={href.startsWith("tel:") ? undefined : "_blank"}
+                          rel="noreferrer"
+                          aria-label={label}
+                          className={`portfolio-mobile-social-icon is-${accent} flex h-11 flex-1 items-center justify-center rounded-xl transition-all hover:scale-105 active:scale-95`}
+                        >
+                          <SIcon size={18} />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
