@@ -255,10 +255,10 @@ function ContactSection() {
                 </div>
               </div>
               <div className="contact-form-control">
-                <label className="contact-field-label" htmlFor="contact-phone">Your Phone</label>
+                <label className="contact-field-label" htmlFor="contact-phone">Your Phone (Optional)</label>
                 <div className="contact-field">
                   <Phone size={17} aria-hidden="true" />
-                  <input id="contact-phone" name="phone" type="tel" placeholder="Your Phone *" autoComplete="tel" required />
+                  <input id="contact-phone" name="phone" type="tel" placeholder="Your Phone (Optional)" autoComplete="tel" />
                 </div>
               </div>
               <div className="contact-form-control">
