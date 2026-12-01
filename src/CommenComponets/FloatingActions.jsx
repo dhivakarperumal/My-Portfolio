@@ -15,19 +15,7 @@ const FloatingActions = () => {
   return (
     <>
       <div
-        className="floating-actions-container"
-        style={{
-          position: "fixed",
-          right: 0,
-          top: "50%",
-          transform: visible ? "translateY(-50%) translateX(0)" : "translateY(-50%) translateX(120px)",
-          transition: "transform 0.5s cubic-bezier(0.34,1.56,0.64,1)",
-          zIndex: 9998,
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-          paddingRight: "0",
-        }}
+        className={`floating-actions-container${visible ? " is-visible" : ""}`}
       >
         {/* WhatsApp Button */}
         <a
@@ -58,6 +46,20 @@ const FloatingActions = () => {
       </div>
 
       <style>{`
+        .floating-actions-container {
+          position: fixed;
+          z-index: 9998;
+          top: 50%;
+          right: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          transform: translateY(-50%) translateX(120px);
+          transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .floating-actions-container.is-visible {
+          transform: translateY(-50%) translateX(0);
+        }
         .floating-btn {
           display: flex;
           align-items: center;
@@ -133,6 +135,12 @@ const FloatingActions = () => {
           0%   { transform: scale(0.8); opacity: 0.9; }
           70%  { transform: scale(1.6); opacity: 0; }
           100% { transform: scale(0.8); opacity: 0; }
+        }
+
+        @media (max-width: 640px) {
+          .floating-actions-container {
+            display: none;
+          }
         }
       `}</style>
     </>

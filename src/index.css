@@ -2537,7 +2537,6 @@ body.mobile-menu-open .floating-actions-container {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  transform: translateY(-50%) translateX(120px) !important;
 }
 
 @media (max-width: 1023px) {
