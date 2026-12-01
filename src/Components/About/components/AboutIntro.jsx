@@ -16,7 +16,6 @@ import {
 import resumePdf from "../../../Datas/DHIVAKAR P.pdf";
 import { mobileAppCount, webAppCount } from "../../../Datas/projectStats.js";
 import { socialUrls } from "../../../Datas/contactLinks.js";
-import aboutImage from "../../../../public/Images/Modern Portrait with Orange Desk Glow.png";
 import PageContainer from "../../../CommenComponets/PageContainer.jsx";
 
 const highlights = [
@@ -40,7 +39,8 @@ function AboutIntro() {
             <div className="about-portrait-glow" aria-hidden="true" />
             <span className="about-portrait-note">Build<br />Develop<br />Innovate</span>
             <div className="about-portrait">
-              <img src={aboutImage} alt="Dhivakar P working at his desk" />
+              <img className="theme-asset-dark" src="/Images/Dark%20mode.png" alt="Dhivakar P working at his desk" />
+              <img className="theme-asset-light" src="/Images/Light%20Mode.png" alt="Dhivakar P working at his desk" />
             </div>
             <div className="about-portrait-experience">
               <span><BriefcaseBusiness size={19} /></span>

@@ -17,8 +17,14 @@ function TechnologyOrbit() {
 
       <div className="technology-orbit-core">
         <img
-          className="technology-orbit-portrait"
-          src="/Images/Modern Portrait with Orange Desk Glow.png"
+          className="technology-orbit-portrait theme-asset-dark"
+          src="/Images/Dark%20mode.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          className="technology-orbit-portrait theme-asset-light"
+          src="/Images/Light%20Mode.png"
           alt=""
           aria-hidden="true"
         />

@@ -238,51 +238,64 @@ function ContactSection() {
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
-              <label className="contact-field">
-                <UserRound size={17} />
-                <span className="sr-only">Your name</span>
-                <input name="name" type="text" placeholder="Your Name *" autoComplete="name" required />
-              </label>
-              <label className="contact-field">
-                <Mail size={17} />
-                <span className="sr-only">Your email</span>
-                <input name="email" type="email" placeholder="Your Email *" autoComplete="email" required />
-              </label>
-              <label className="contact-field">
-                <Phone size={17} />
-                <span className="sr-only">Your phone, optional</span>
-                <input name="phone" type="tel" placeholder="Your Phone (Optional)" autoComplete="tel" />
-              </label>
-              <label className="contact-field">
-                <BriefcaseBusiness size={17} />
-                <span className="sr-only">Project type</span>
-                <select name="projectType" defaultValue="">
-                  <option value="" disabled>Project Type</option>
-                  <option value="Web development">Web Development</option>
-                  <option value="Mobile app">Mobile App</option>
-                  <option value="Ecommerce">Ecommerce</option>
-                  <option value="Admin dashboard">Admin Dashboard</option>
-                  <option value="Website maintenance">Website Maintenance</option>
-                  <option value="Other">Other</option>
-                </select>
-              </label>
-              <label className="contact-field contact-field-full">
-                <Mail size={17} />
-                <span className="sr-only">Subject</span>
-                <input name="subject" type="text" placeholder="Subject *" required />
-              </label>
-              <label className="contact-field contact-field-message">
-                <MessageSquare size={17} />
-                <span className="sr-only">Your message</span>
-                <textarea
-                  name="message"
-                  placeholder="Your Message *"
-                  maxLength={500}
-                  required
-                  onChange={(event) => setMessageLength(event.target.value.length)}
-                />
-                <span className="contact-character-count">{messageLength}/500</span>
-              </label>
+              <div className="contact-form-control">
+                <label className="contact-field-label" htmlFor="contact-name">Your Name</label>
+                <div className="contact-field">
+                  <UserRound size={17} aria-hidden="true" />
+                  <input id="contact-name" name="name" type="text" placeholder="Your Name *" autoComplete="name" required />
+                </div>
+              </div>
+              <div className="contact-form-control">
+                <label className="contact-field-label" htmlFor="contact-email">Your Email</label>
+                <div className="contact-field">
+                  <Mail size={17} aria-hidden="true" />
+                  <input id="contact-email" name="email" type="email" placeholder="Your Email *" autoComplete="email" required />
+                </div>
+              </div>
+              <div className="contact-form-control">
+                <label className="contact-field-label" htmlFor="contact-phone">Your Phone (Optional)</label>
+                <div className="contact-field">
+                  <Phone size={17} aria-hidden="true" />
+                  <input id="contact-phone" name="phone" type="tel" placeholder="Your Phone (Optional)" autoComplete="tel" />
+                </div>
+              </div>
+              <div className="contact-form-control">
+                <label className="contact-field-label" htmlFor="contact-project-type">Project Type</label>
+                <div className="contact-field">
+                  <BriefcaseBusiness size={17} aria-hidden="true" />
+                  <select id="contact-project-type" name="projectType" defaultValue="">
+                    <option value="" disabled>Project Type</option>
+                    <option value="Web development">Web Development</option>
+                    <option value="Mobile app">Mobile App</option>
+                    <option value="Ecommerce">Ecommerce</option>
+                    <option value="Admin dashboard">Admin Dashboard</option>
+                    <option value="Website maintenance">Website Maintenance</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div className="contact-form-control contact-field-full">
+                <label className="contact-field-label" htmlFor="contact-subject">Subject</label>
+                <div className="contact-field">
+                  <Mail size={17} aria-hidden="true" />
+                  <input id="contact-subject" name="subject" type="text" placeholder="Subject *" required />
+                </div>
+              </div>
+              <div className="contact-form-control contact-field-full">
+                <label className="contact-field-label" htmlFor="contact-message">Your Message</label>
+                <div className="contact-field contact-field-message">
+                  <MessageSquare size={17} aria-hidden="true" />
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    placeholder="Your Message *"
+                    maxLength={500}
+                    required
+                    onChange={(event) => setMessageLength(event.target.value.length)}
+                  />
+                  <span className="contact-character-count">{messageLength}/500</span>
+                </div>
+              </div>
               <button className="contact-submit" type="submit" disabled={isSending}>
                 <Send size={19} /> {isSending ? "Sending..." : "Send Message"}
               </button>

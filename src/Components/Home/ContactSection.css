@@ -454,6 +454,19 @@ a.contact-detail-card:hover {
   gap: 9px 10px;
 }
 
+.contact-form-control {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.contact-field-label {
+  color: #cbd5e1;
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .contact-field {
   position: relative;
   display: flex;
@@ -600,6 +613,7 @@ a.contact-detail-card:hover {
 [data-theme="light"] .contact-heading > p,
 [data-theme="light"] .contact-form-heading p { color: #64748b; }
 [data-theme="light"] .contact-follow-label { color: #334155; }
+[data-theme="light"] .contact-trust-item.is-violet { color: #6d28d9; }
 [data-theme="light"] .contact-idea-card { background: linear-gradient(115deg, #fff, #f1f5f9) padding-box, linear-gradient(110deg, #f97316, #d946ef) border-box; }
 [data-theme="light"] .contact-idea-copy > span,
 [data-theme="light"] .contact-idea-copy p { color: #475569; }
@@ -607,6 +621,7 @@ a.contact-detail-card:hover {
 [data-theme="light"] .contact-form-panel { background: linear-gradient(145deg, #fff, #f8fafc) padding-box, linear-gradient(135deg, #f97316, #a855f7 70%, #d946ef) border-box; }
 [data-theme="light"] .contact-form-heading h3 { color: #111827; }
 [data-theme="light"] .contact-field { border-color: #cbd5e1; background: #fff; color: #475569; }
+[data-theme="light"] .contact-field-label { color: #334155; }
 [data-theme="light"] .contact-field input,
 [data-theme="light"] .contact-field select,
 [data-theme="light"] .contact-field textarea { color: #111827; }

@@ -2081,6 +2081,22 @@ html.portfolio-aos-enabled .skill-track span.portfolio-aos-visible { transform: 
   object-fit: contain;
 }
 
+.hero-profile .theme-asset-light {
+  display: none;
+}
+
+[data-theme="light"] .hero-profile {
+  mix-blend-mode: normal;
+}
+
+[data-theme="light"] .hero-profile .theme-asset-dark {
+  display: none;
+}
+
+[data-theme="light"] .hero-profile .theme-asset-light {
+  display: block;
+}
+
 .hero-profile::after {
   position: absolute;
   z-index: 1;

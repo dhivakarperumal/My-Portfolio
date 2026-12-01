@@ -442,6 +442,23 @@
   box-shadow: 0 12px 30px rgba(15, 23, 42, .07);
 }
 
+[data-theme="light"] .experience-card { --experience-accent: #c2410c; }
+[data-theme="light"] .experience-card.is-violet { --experience-accent: #7e22ce; }
+[data-theme="light"] .experience-card.is-blue { --experience-accent: #0369a1; }
+[data-theme="light"] .experience-card.is-pink { --experience-accent: #be185d; }
+
+[data-theme="light"] .experience-highlight-icon.is-violet { color: #7e22ce; }
+[data-theme="light"] .experience-highlight-icon.is-blue { color: #0369a1; }
+[data-theme="light"] .experience-highlight-icon.is-pink { color: #be185d; }
+[data-theme="light"] .experience-highlight-icon.is-green { color: #15803d; }
+
+[data-theme="light"] .experience-tags li.is-orange { --tag-color: #c2410c; }
+[data-theme="light"] .experience-tags li.is-cyan { --tag-color: #0e7490; }
+[data-theme="light"] .experience-tags li.is-green { --tag-color: #15803d; }
+[data-theme="light"] .experience-tags li.is-yellow { --tag-color: #a16207; }
+[data-theme="light"] .experience-tags li.is-violet { --tag-color: #7e22ce; }
+[data-theme="light"] .experience-tags li.is-pink { --tag-color: #be185d; }
+
 [data-theme="light"] .experience-tags li.is-slate {
   --tag-color: #475569;
 }

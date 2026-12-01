@@ -352,6 +352,10 @@
   opacity: .96;
 }
 
+.technology-orbit-portrait.theme-asset-light {
+  display: none;
+}
+
 .technology-orbit-core strong,
 .technology-orbit-core > svg {
   position: relative;
@@ -571,6 +575,10 @@
   box-shadow: 0 6px 14px rgba(15, 23, 42, .08);
 }
 
+[data-theme="light"] .technology-skill-icon svg {
+  filter: brightness(.62);
+}
+
 [data-theme="light"] .technology-skill-icon.is-neutral {
   color: #334155;
 }
@@ -591,10 +599,23 @@
   color: #111827;
 }
 
+[data-theme="light"] .technology-orbit-portrait.theme-asset-dark {
+  display: none;
+}
+
+[data-theme="light"] .technology-orbit-portrait.theme-asset-light {
+  display: block;
+}
+
 [data-theme="light"] .technology-orbit-bubble {
   background: #fff;
   box-shadow: 0 0 16px color-mix(in srgb, currentColor 28%, transparent);
 }
+
+[data-theme="light"] .technology-orbit-bubble-laptop { color: #7e22ce; }
+[data-theme="light"] .technology-orbit-bubble-server { color: #c2410c; }
+[data-theme="light"] .technology-orbit-bubble-cloud { color: #0369a1; }
+[data-theme="light"] .technology-orbit-bubble-settings { color: #0f766e; }
 
 [data-theme="light"] .technology-stats {
   border-color: #d8d1e6;
@@ -610,6 +631,7 @@
 
 [data-theme="light"] .technology-stat-icon {
   background: color-mix(in srgb, var(--stat-accent) 9%, #fff);
+  color: color-mix(in srgb, var(--stat-accent) 62%, #111827);
 }
 
 [data-theme="light"] .technology-stat-copy small {

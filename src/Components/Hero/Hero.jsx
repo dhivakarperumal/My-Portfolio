@@ -9,7 +9,6 @@ import {
 import { SiGmail } from "react-icons/si";
 import { mobileAppCount, webAppCount } from "../../Datas/projectStats.js";
 import { emailComposeUrl, socialUrls } from "../../Datas/contactLinks.js";
-import heroImage from "../../../public/Images/Modern Portrait with Orange Desk Glow.png";
 import { heroTechnologies } from "../../Datas/HeroSkill.js";
 
 const stats = [
@@ -86,7 +85,8 @@ function Hero() {
 
         <div className="hero-visual" aria-label="Developer tools and technologies">
           <div className="hero-profile">
-            <img src={heroImage} alt="Dhivakar P in a tech studio" />
+            <img className="theme-asset-dark" src="/Images/Dark%20mode.png" alt="Dhivakar P in a tech studio" />
+            <img className="theme-asset-light" src="/Images/Light%20Mode.png" alt="Dhivakar P in a tech studio" />
           </div>
           <div className="hero-profile-caption">
             <Code2 size={26} aria-hidden="true" />

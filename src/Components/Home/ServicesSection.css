@@ -496,6 +496,15 @@
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
+[data-theme="light"] .service-card.is-orange { --service-accent: #c2410c; --service-accent-rgb: 194, 65, 12; }
+[data-theme="light"] .service-card.is-violet { --service-accent: #7e22ce; --service-accent-rgb: 126, 34, 206; }
+[data-theme="light"] .service-card.is-blue { --service-accent: #0369a1; --service-accent-rgb: 3, 105, 161; }
+[data-theme="light"] .service-card.is-cyan { --service-accent: #0e7490; --service-accent-rgb: 14, 116, 144; }
+[data-theme="light"] .service-card.is-green { --service-accent: #15803d; --service-accent-rgb: 21, 128, 61; }
+[data-theme="light"] .service-card.is-pink { --service-accent: #be185d; --service-accent-rgb: 190, 24, 93; }
+[data-theme="light"] .service-card.is-indigo { --service-accent: #4338ca; --service-accent-rgb: 67, 56, 202; }
+[data-theme="light"] .service-card.is-amber { --service-accent: #a16207; --service-accent-rgb: 161, 98, 7; }
+
 [data-theme="light"] .service-card:hover {
   border-color: rgba(var(--service-accent-rgb), 0.5);
   box-shadow: 0 18px 36px rgba(var(--service-accent-rgb), 0.16);
@@ -529,7 +538,7 @@
 }
 
 [data-theme="light"] .service-points-label {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 [data-theme="light"] .service-point-item {
@@ -549,6 +558,11 @@
   background: linear-gradient(130deg, #ffffff, #f8fafc);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
 }
+
+[data-theme="light"] .services-process-step { --step-accent: #c2410c; }
+[data-theme="light"] .services-process-step.is-violet { --step-accent: #7e22ce; }
+[data-theme="light"] .services-process-step.is-blue { --step-accent: #0369a1; }
+[data-theme="light"] .services-process-step.is-pink { --step-accent: #be185d; }
 
 [data-theme="light"] .services-process-step + .services-process-step {
   border-left-color: #e2e8f0;
