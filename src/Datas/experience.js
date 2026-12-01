@@ -28,7 +28,7 @@ export const experiences = [
     location: "Tiruppattur, Tamil Nadu",
     description:
       "Develop responsive web and mobile applications with React.js, React Native, JavaScript, Tailwind CSS and Firebase. Build reusable component-based architectures with real-time database integrations, ensure cross-platform compatibility and performance, and create clean, user-friendly interfaces. Collaborate with the team using Agile practices and Git/GitHub.",
-    technologies: ["React.js", "React Native", "JavaScript", "Tailwind CSS", "Firebase", "Git", "GitHub"],
+    technologies: ["HTML5", "CSS3", "JavaScript","React.js", "React Native", "Tailwind CSS", "Firebase","MySQL","Node.js", "Express.js", "Git", "GitHub"],
     icon: BriefcaseBusiness,
     accent: "orange",
     mark: "Q",
@@ -40,7 +40,7 @@ export const experiences = [
     company: "Senchola University",
     description:
       "Contributed to an e-commerce website using React, completing tasks on schedule while strengthening frontend development skills. Also explored building a daily test-results reporting interface with HTML, CSS, JavaScript and React.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "React.js", "Python", "Django", "MySQL", "Bootstrap"],
+    technologies: ["HTML5", "CSS3", "JavaScript", "React.js", "Bootstrap"],
     icon: Code2,
     accent: "violet",
     mark: "S",

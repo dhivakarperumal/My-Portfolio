@@ -391,10 +391,6 @@ function ProjectsSection() {
                     </button>
                   </div>
 
-                  <span className="project-footer-type">
-                    {project.type === "mobile" ? <Smartphone size={14} /> : <Monitor size={14} />}
-                    <span>{project.type === "mobile" ? "React Native" : "Web"}</span>
-                  </span>
                 </div>
               </div>
             </article>

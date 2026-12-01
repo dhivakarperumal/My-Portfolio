@@ -406,8 +406,10 @@
 
 .project-card-actions {
   display: flex;
+  width: 100%;
   min-width: 0;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
@@ -462,15 +464,6 @@
 
 .project-card:hover .project-link-arrow {
   transform: translate(2px, -2px);
-}
-
-.project-footer-type {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #64748b;
 }
 
 .project-media-dialog {
@@ -723,10 +716,6 @@
 
 [data-theme="light"] .project-card-footer {
   border-top-color: #f1f5f9;
-}
-
-[data-theme="light"] .project-footer-type {
-  color: #64748b;
 }
 
 [data-theme="light"] .project-media-button {

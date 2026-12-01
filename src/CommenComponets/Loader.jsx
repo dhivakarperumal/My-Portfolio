@@ -12,7 +12,7 @@ function Loader() {
       <div className="portfolio-loader-copy">
         <strong>DHIVAKAR <span>P</span></strong>
         <small>FULL STACK DEVELOPER</small>
-        <p>Loading portfolio<span className="portfolio-loader-dots">...</span></p>
+        <span className="sr-only">Loading portfolio</span>
       </div>
     </div>
   );
