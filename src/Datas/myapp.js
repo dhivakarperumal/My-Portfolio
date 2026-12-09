@@ -293,6 +293,31 @@ export const myApps = [
         ],
         delay: 450
     },
+    {
+        id: 14,
+        title: "Furniture Shop App",
+        cardTitle: "Furniture Shop",
+        imageAlt: "Furniture shop mobile app",
+        subtitle: "Furniture Shopping",
+        projectSub: "Mobile App · Furniture E-Commerce",
+        category: "mobile",
+        badge: "Mobile App",
+        badgeIcon: "fas fa-mobile-alt",
+        description: "A mobile shopping app concept for browsing furniture collections, exploring products, and shopping for home furnishings.",
+        images: [
+            "assets/MobileApp/1f.jpeg",
+            "assets/MobileApp/2f.jpeg", 
+            "assets/MobileApp/3f.jpeg",
+            "assets/MobileApp/4f.jpeg",
+            "assets/MobileApp/5f.jpeg",
+            "assets/MobileApp/6f.jpeg",
+            "assets/MobileApp/7f.jpeg",
+            "assets/MobileApp/8f.jpeg",
+            "assets/MobileApp/9f.jpeg",
+            "assets/MobileApp/10f.jpeg",
+            "assets/MobileApp/11f.jpeg"],
+        delay: 475
+    },
 ];
 
 export default myApps;

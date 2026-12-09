@@ -331,6 +331,26 @@ export const myProjects = [
        
         delay: 200
     },
+    {
+        id: 20,
+        title: "Furniture Shop Website",
+        cardTitle: "Furniture Shop",
+        subtitle: "Furniture Shopping",
+        projectSub: "Web App · Furniture E-Commerce",
+        category: "web",
+        badge: "Web App",
+        badgeIcon: "fas fa-globe",
+        description: "A web shopping experience concept for browsing furniture collections, exploring products, and shopping for home furnishings.",
+        images: [
+            "assets/images/gallery/wf1.png",
+            "assets/images/gallery/wf2.png",
+            "assets/images/gallery/wf4.png",
+            "assets/images/gallery/wf3.png",
+            "assets/images/gallery/wf5.png",
+            "assets/images/gallery/wf6.png",
+        ],
+        delay: 300
+    },
     
  
 ];

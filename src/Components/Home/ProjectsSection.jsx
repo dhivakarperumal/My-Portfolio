@@ -312,14 +312,25 @@ function ProjectsSection() {
               >
               {/* Image & Media Container */}
               <div className="project-card-media">
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  loading={index > 3 ? "lazy" : "eager"}
-                  onError={(event) => {
-                    event.currentTarget.style.display = "none";
-                  }}
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading={index > 3 ? "lazy" : "eager"}
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <div className="project-card-media-empty" aria-label="Project screenshots not provided">
+                    {project.type === "mobile" ? (
+                      <Smartphone size={40} aria-hidden="true" />
+                    ) : (
+                      <Monitor size={40} aria-hidden="true" />
+                    )}
+                    <span>Screenshots coming soon</span>
+                  </div>
+                )}
 
                 {/* Floating Badges */}
                 <div className="project-card-badges">
