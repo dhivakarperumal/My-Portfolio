@@ -228,8 +228,23 @@ export const myProjects = [
             "assets/images/gallery/l2.png",
             "assets/images/gallery/l3.png"
         ],
-        liveUrl:"https://lifetracking.qtechx.com/",
+        liveUrl:"https://tracking.qtechx.com",
         delay: 250
+    },
+    {
+        id: 15,
+        title: "Car Service – Booking & Management System",
+        cardTitle: "Car Service Booking System",
+        subtitle: "Vehicle Service Booking & Management",
+        projectSub: "Web Development · Booking & Management",
+        technology: "React.js · Tailwind CSS · Node.js · Express.js · MySQL",
+        category: "web",
+        badge: "Web App",
+        badgeIcon: "fas fa-globe",
+        description: "A modern web application built with robust performance and responsive design.",
+        images: ["assets/images/gallery/car1.png", "assets/images/gallery/cara1.png"],
+        liveUrl: "https://cars.qtechx.com/",
+        delay: 200
     },
     {
         id: 14,
@@ -250,22 +265,6 @@ export const myProjects = [
             "assets/images/gallery/veeturusis1.png"
         ],
         liveUrl: "https://veeturusi.qtechx.com/",
-        delay: 200
-    },
-    
-     {
-        id: 15,
-        title: "Car Service – Booking & Management System",
-        cardTitle: "Car Service Booking System",
-        subtitle: "Vehicle Service Booking & Management",
-        projectSub: "Web Development · Booking & Management",
-        technology: "React.js · Tailwind CSS · Node.js · Express.js · MySQL",
-        category: "web",
-        badge: "Web App",
-        badgeIcon: "fas fa-globe",
-        description: "A modern web application built with robust performance and responsive design.",
-        images: ["assets/images/gallery/car1.png", "assets/images/gallery/cara1.png"],
-        liveUrl: "https://cars.qtechx.com/",
         delay: 200
     },
    
@@ -350,6 +349,62 @@ export const myProjects = [
             "assets/images/gallery/wf6.png",
         ],
         delay: 300
+    },
+    {
+        id: 21,
+        title: "Our Tech Tamil – Smart Gadgets & Electronics",
+        cardTitle: "Our Tech Tamil",
+        subtitle: "Gadgets, Electronics & Lifestyle Shopping",
+        projectSub: "E-Commerce · Gadgets & Electronics",
+        technology: "React.js · Vite · REST API",
+        category: "web",
+        badge: "E-Commerce",
+        badgeIcon: "fas fa-shopping-cart",
+        description: "A Tamil-focused smart gadget and electronics shopping platform for discovering mobile accessories, laptops, audio devices, wearables, gaming products, and lifestyle collections.",
+        images: [
+            "assets/images/gallery/ourtechtamil1.png",
+            "assets/images/gallery/ourtechtamil.jpeg"
+        ],
+        liveUrl: "https://ourtechtamil.com",
+        delay: 350
+    },
+    {
+        id: 22,
+        title: "ICOMS – Integrated Completion Management System",
+        cardTitle: "ICOMS",
+        subtitle: "Oil & Gas Project & Operations Management",
+        projectSub: "Web Development · Project Management",
+        technology: "React.js · Tailwind CSS · REST API · Role-Based Access",
+        category: "web",
+        badge: "Management System",
+        badgeIcon: "fas fa-building",
+        description: "An integrated completion management platform for oil and gas companies, projects, employees, departments, disciplines, access roles, clients, locations, reports, and operational data.",
+        images: ["assets/images/gallery/icoms.png"],
+        liveUrl: "https://icoms.qtechx.com",
+        delay: 350
+    },
+    {
+        id: 23,
+        title: "QDRESS E-Commerce Website",
+        cardTitle: "QDRESS Fashion & Dress Studio",
+        subtitle: "Fashion E-Commerce & Admin Dashboard",
+        projectSub: "Web Development · E-Commerce Platform",
+        technology: "React.js · JavaScript · Tailwind CSS · Node.js · Express.js · MySQL",
+        category: "web",
+        badge: "Web App",
+        badgeIcon: "fas fa-shopping-bag",
+        description: "A modern fashion e-commerce platform with an admin dashboard designed to manage fashion products, categories, customers, and online shopping operations with a responsive user interface.",
+        images: [
+            "assets/images/gallery/QDF1.png",
+            "assets/images/gallery/QDF2.png",
+            "assets/images/gallery/QDF3.png",
+            "assets/images/gallery/QDF4.png",
+            "assets/images/gallery/QDF5.png",
+            "assets/images/gallery/QDF6.png",
+        ],
+        demoVideoUrl: "",
+        liveUrl: "https://qdress.qtechx.com/#/admin",
+        delay: 200
     },
     
  

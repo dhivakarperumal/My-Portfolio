@@ -318,6 +318,32 @@ export const myApps = [
             "assets/MobileApp/11f.jpeg"],
         delay: 475
     },
+    {
+        id: 15,
+        title: "Q Fashion DRESS Hub App",
+        cardTitle: "Q Fashion & Dress Studio",
+        imageAlt: "Q Fashion fashion shopping application",
+        subtitle: "Fashion & Clothing Shopping",
+        projectSub: "Mobile App · Fashion E-Commerce",
+        technology: "React Native",
+        playStoreUrl: "",
+        category: "mobile",
+        badge: "Mobile App",
+        badgeIcon: "fas fa-mobile-alt",
+        description: "A fashion shopping application designed to showcase clothing collections and provide customers with a convenient online shopping experience. Includes an admin panel for managing fashion store operations.",
+        images: [
+            "assets/MobileApp/QFDA1.jpeg",
+            "assets/MobileApp/QFDA2.jpeg",
+            "assets/MobileApp/QFDA3.jpeg",
+            "assets/MobileApp/QFDA4.jpeg",
+            "assets/MobileApp/QFDA5.jpeg",
+            "assets/MobileApp/QFDA6.jpeg",
+            "assets/MobileApp/QFDA7.jpeg",
+            "assets/MobileApp/QFDA8.jpeg",
+            "assets/MobileApp/QFDA9.jpeg"
+        ],
+        delay: 200
+    },
 ];
 
 export default myApps;
