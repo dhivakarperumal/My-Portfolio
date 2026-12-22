@@ -910,10 +910,17 @@
 
 @media (max-width: 700px) {
   .project-media-dialog {
-    height: fit-content;
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
-    border-radius: 16px;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 0;
   }
 
   .project-media-dialog-header {
@@ -922,22 +929,21 @@
   }
 
   .project-media-dialog-content {
-    flex: 0 1 auto;
-    max-height: calc(100vh - 140px);
-    max-height: calc(100dvh - 140px);
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
     grid-template-columns: minmax(0, 1fr);
     padding: 12px;
   }
 
   .project-media-gallery {
-    grid-template-rows: auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   .project-media-image-stage {
-    height: auto;
-    max-height: 50vh;
-    max-height: 50dvh;
-    aspect-ratio: 4 / 3;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
   }
 
   .project-media-image-stage.is-video {
