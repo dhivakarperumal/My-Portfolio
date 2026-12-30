@@ -275,16 +275,16 @@ export const myApps = [
     
      {
         id: 13,
-        title: "Car Service Booking App",
-        cardTitle: "Car Service Booking",
+         title: "Car Service Booking App",
+         cardTitle: "Car Service Booking",
         imageAlt: "Car service booking and management system",
-        subtitle: "Vehicle Service Booking & Management",
-        projectSub: "MobileApp · Automotive Services",
-        technology: "React Native",
+         subtitle: "Vehicle Service Booking & Management",
+         projectSub: "MobileApp · Automotive Services",
+         technology: "React Native",
         category: "mobile",
         badge: "Mobile App",
         badgeIcon: "fas fa-mobile-alt",
-        description: "A car service app concept for finding vehicle services, booking appointments, and managing service requests.",
+         description: "A car service app concept for finding vehicle services, booking appointments, and managing service requests.",
         images: [
             "assets/MobileApp/c2.jpeg",
             "assets/MobileApp/c1.jpeg",
@@ -343,6 +343,27 @@ export const myApps = [
             "assets/MobileApp/QFDA9.jpeg"
         ],
         delay: 200
+    },
+    {
+        id: 16,
+        title: "Car Booking App",
+        cardTitle: "Car Booking",
+        imageAlt: "Car booking mobile app",
+        subtitle: "Car Rental & Ride Booking",
+        projectSub: "Mobile App · Automotive Booking",
+        technology: "React Native · REST API",
+        category: "mobile",
+        badge: "Mobile App",
+        badgeIcon: "fas fa-mobile-alt",
+        description: "A mobile car booking app for browsing available cars, creating bookings, checking trip details, managing reservations, payments, and customer profiles.",
+        images: [
+            "assets/MobileApp/c1.jpeg",
+            "assets/MobileApp/c2.jpeg",
+            "assets/MobileApp/c3.jpeg",
+            "assets/MobileApp/c4.jpeg",
+            "assets/MobileApp/c5.jpeg"
+        ],
+        delay: 500
     },
 ];
 
